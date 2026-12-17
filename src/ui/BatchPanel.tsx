@@ -48,7 +48,7 @@ export function BatchPanel({ paths }: { paths: string[] }) {
       {store && paths.length > 0 && (
         <div className="flex flex-wrap gap-0.5">
           {paths.slice(0, PREVIEW).map((p) => (
-            <TextureThumb key={p} store={store} path={p} className="checker h-8 w-8 rounded-sm" />
+            <TextureThumb key={p} store={store} path={p} className="checker h-8 w-8 rounded-xs" />
           ))}
           {paths.length > PREVIEW && <span className="self-center px-1 text-neutral-500">+{paths.length - PREVIEW}</span>}
         </div>
@@ -85,7 +85,7 @@ export function BatchPanel({ paths }: { paths: string[] }) {
 
       <Group title={t('batch.scaleTitle')}>
         <div className="flex items-center gap-2">
-          <select value={factor} onChange={(e) => setFactor(Number(e.target.value))} className="rounded bg-neutral-800 px-1 py-1">
+          <select value={factor} onChange={(e) => setFactor(Number(e.target.value))} className="rounded-sm bg-neutral-800 px-1 py-1">
             {[2, 4, 8].map((f) => (
               <option key={f} value={f}>
                 ×{f}

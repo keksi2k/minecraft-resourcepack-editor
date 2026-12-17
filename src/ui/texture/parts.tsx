@@ -20,7 +20,7 @@ export function ColorChip({ color, className = 'h-5 w-5', title, onClick, active
       type="button"
       onClick={onClick}
       title={title ?? `${toHex(color)} · ${Math.round((color[3] / 255) * 100)}%`}
-      className={`checker shrink-0 overflow-hidden rounded-sm ${className} ${active ? 'ring-2 ring-emerald-400' : 'ring-1 ring-neutral-700'}`}
+      className={`checker shrink-0 overflow-hidden rounded-xs ${className} ${active ? 'ring-2 ring-emerald-400' : 'ring-1 ring-neutral-700'}`}
     >
       <span className="block h-full w-full" style={{ background: css(color) }} />
     </button>
@@ -57,7 +57,7 @@ export function HexInput({ color, onChange, label }: { color: RGBA; onChange: (c
       onBlur={() => setDraft(hex)}
       aria-label={label}
       spellCheck={false}
-      className="w-full rounded bg-neutral-800 px-1 py-1 font-mono"
+      className="w-full rounded-sm bg-neutral-800 px-1 py-1 font-mono"
     />
   );
 }

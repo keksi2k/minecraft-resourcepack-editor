@@ -30,7 +30,7 @@ export function LayersPanel({ layers, active, actions }: { layers: PaintLayer[];
               role="option"
               aria-selected={i === active}
               onClick={() => actions.select(i)}
-              className={`flex cursor-pointer items-center gap-1 rounded px-1 py-0.5 ${i === active ? 'bg-emerald-900/60 ring-1 ring-emerald-600' : 'bg-neutral-800/60 hover:bg-neutral-800'}`}
+              className={`flex cursor-pointer items-center gap-1 rounded-sm px-1 py-0.5 ${i === active ? 'bg-emerald-900/60 ring-1 ring-emerald-600' : 'bg-neutral-800/60 hover:bg-neutral-800'}`}
             >
               <button
                 type="button"
@@ -48,7 +48,7 @@ export function LayersPanel({ layers, active, actions }: { layers: PaintLayer[];
                   value={l.name}
                   onChange={(e) => actions.update(i, { name: e.target.value })}
                   aria-label={t('editor.texture.layerName')}
-                  className="min-w-0 flex-1 rounded bg-neutral-900 px-1"
+                  className="min-w-0 flex-1 rounded-sm bg-neutral-900 px-1"
                 />
               ) : (
                 <span className="min-w-0 flex-1 truncate">{l.name}</span>

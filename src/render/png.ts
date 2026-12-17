@@ -1,8 +1,9 @@
+import { bytesBlob } from '../blob';
 import type { Pixels } from './pixelEdit';
 
 /** Decodes any image the browser can read (PNG, JPG, WebP, the first frame of a GIF …) into RGBA. */
 export async function decodeImage(bytes: Uint8Array | Blob): Promise<Pixels> {
-  const blob = bytes instanceof Blob ? bytes : new Blob([bytes]);
+  const blob = bytes instanceof Blob ? bytes : bytesBlob(bytes);
   const bmp = await createImageBitmap(blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
   const c = document.createElement('canvas');
   c.width = bmp.width;

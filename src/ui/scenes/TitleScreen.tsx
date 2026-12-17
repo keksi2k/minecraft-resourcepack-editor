@@ -160,7 +160,7 @@ export function TitleScreen({ store }: { store: AssetStore }) {
   const [ref, [cw, ch]] = useElementSize<HTMLDivElement>();
   const [speed, setSpeed] = useState(1);
   const look = useRef<Look>({ yaw: 0, pitch: 10 });
-  const drag = useRef<[number, number]>();
+  const drag = useRef<[number, number] | undefined>(undefined);
   const [menu, setMenu] = useState(true);
   const revision = useApp((s) => s.revision);
   const splashes = useMemo(() => splashLines(new TextDecoder().decode(store.get(SPLASHES) ?? new Uint8Array())), [store, revision]);
@@ -212,7 +212,7 @@ export function TitleScreen({ store }: { store: AssetStore }) {
           }}
           onPointerUp={() => (drag.current = undefined)}
         >
-          <Canvas className="!absolute inset-0" camera={{ position: [0, 0, 0], fov: 85, near: 0.01, far: 10 }} onCreated={({ gl }) => (gl.outputColorSpace = THREE.SRGBColorSpace)}>
+          <Canvas className="absolute! inset-0" camera={{ position: [0, 0, 0], fov: 85, near: 0.01, far: 10 }} onCreated={({ gl }) => (gl.outputColorSpace = THREE.SRGBColorSpace)}>
             <PanoramaCube store={store} speed={speed} look={look} />
           </Canvas>
           {menu && font && sprites && cw > 0 && (
@@ -245,7 +245,7 @@ export function TitleScreen({ store }: { store: AssetStore }) {
               {splashes.length > 1 && <Btn onClick={() => setSplashIndex((n) => n + 1)}>{t('texts.splashes.random')}</Btn>}
             </div>
             {missing.length > 0 && (
-              <p className="mt-2 rounded bg-amber-950 p-2 text-xs text-amber-200">
+              <p className="mt-2 rounded-sm bg-amber-950 p-2 text-xs text-amber-200">
                 {objects ? t('scenes.title.loading') : soundsError ? t('scenes.title.noIndex', { error: soundsError }) : t('scenes.title.loading')}
               </p>
             )}

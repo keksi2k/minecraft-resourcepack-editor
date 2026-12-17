@@ -22,7 +22,7 @@ export function ProgressView() {
     <div className="flex h-full">
       <nav className="w-52 shrink-0 overflow-y-auto border-r border-neutral-800 p-2 text-sm">
         {SECTIONS.map((s) => (
-          <button key={s} onClick={() => setSection(s)} className={`block w-full rounded px-2 py-1 text-left ${section === s ? 'bg-neutral-700' : 'hover:bg-neutral-800'}`}>
+          <button key={s} onClick={() => setSection(s)} className={`block w-full rounded-sm px-2 py-1 text-left ${section === s ? 'bg-neutral-700' : 'hover:bg-neutral-800'}`}>
             {t(`progress.sections.${s}`)}
           </button>
         ))}
@@ -113,7 +113,7 @@ function PackProgress() {
           <h3 className="font-semibold">{t('progress.newTitle')}</h3>
           <p className="text-xs text-neutral-400">{t('progress.newHint', { version: version?.id ?? '' })}</p>
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <select value={older || releases[0]?.id} onChange={(e) => setOlder(e.target.value)} className="rounded bg-neutral-800 px-2 py-1">
+            <select value={older || releases[0]?.id} onChange={(e) => setOlder(e.target.value)} className="rounded-sm bg-neutral-800 px-2 py-1">
               {releases.map((v) => (
                 <option key={v.id} value={v.id}>
                   {v.id}
@@ -155,7 +155,7 @@ function Bar({ value, className }: { value: number; className: string }) {
 function CategoryRow({ c, open, onToggle }: { c: CategoryProgress; open: boolean; onToggle: () => void }) {
   const t = useT();
   return (
-    <div className="rounded bg-neutral-900">
+    <div className="rounded-sm bg-neutral-900">
       <button onClick={onToggle} className="flex w-full items-center gap-3 px-3 py-1.5 text-left hover:bg-neutral-800">
         <span className="w-28 truncate font-mono text-xs">{c.category}</span>
         <Bar value={share(c)} className="h-2 flex-1" />
@@ -184,14 +184,14 @@ function ThumbGrid({ paths }: { paths: string[] }) {
     <div>
       <div className="grid grid-cols-[repeat(auto-fill,minmax(56px,1fr))] gap-1">
         {paths.slice(0, limit).map((p) => (
-          <button key={p} onClick={() => focusTexture(p)} title={p} className="flex flex-col items-center gap-0.5 rounded bg-neutral-800 p-1 hover:bg-neutral-700">
+          <button key={p} onClick={() => focusTexture(p)} title={p} className="flex flex-col items-center gap-0.5 rounded-sm bg-neutral-800 p-1 hover:bg-neutral-700">
             <TextureThumb store={store} path={p} className="h-10 w-10" />
             <span className="w-full truncate text-center text-[9px] text-neutral-400">{p.split('/').pop()}</span>
           </button>
         ))}
       </div>
       {paths.length > limit && (
-        <button onClick={() => setLimit(limit + SHOWN)} className="mt-1 w-full rounded bg-neutral-800 py-1 text-xs hover:bg-neutral-700">
+        <button onClick={() => setLimit(limit + SHOWN)} className="mt-1 w-full rounded-sm bg-neutral-800 py-1 text-xs hover:bg-neutral-700">
           {t('textures.showMore', { count: Math.min(SHOWN, paths.length - limit) })}
         </button>
       )}

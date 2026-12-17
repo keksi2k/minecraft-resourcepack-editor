@@ -75,7 +75,7 @@ export function FunnyView() {
       <div className="mx-auto flex max-w-3xl flex-col gap-4 p-6">
         <div>
           <h2 className="text-2xl font-bold">
-            <span className="bg-gradient-to-r from-fuchsia-400 via-amber-300 to-emerald-400 bg-clip-text text-transparent">{t('funny.title')}</span>
+            <span className="bg-linear-to-r from-fuchsia-400 via-amber-300 to-emerald-400 bg-clip-text text-transparent">{t('funny.title')}</span>
           </h2>
           <p className="mt-1 text-sm text-neutral-400">{t('funny.intro')}</p>
         </div>
@@ -104,7 +104,7 @@ export function FunnyView() {
               value={s.shuffle.soundMode}
               onChange={(e) => shuffle({ soundMode: e.target.value as SoundMode })}
               disabled={!settings.shuffle.sounds}
-              className="rounded bg-neutral-800 px-1.5 py-0.5 text-xs disabled:opacity-40"
+              className="rounded-sm bg-neutral-800 px-1.5 py-0.5 text-xs disabled:opacity-40"
             >
               {SOUND_MODES.map((m) => (
                 <option key={m} value={m}>
@@ -138,7 +138,7 @@ export function FunnyView() {
             <select
               value={s.randomizer.direction}
               onChange={(e) => randomizer({ direction: e.target.value as PitchDirection })}
-              className="rounded bg-neutral-800 px-1.5 py-0.5 text-xs"
+              className="rounded-sm bg-neutral-800 px-1.5 py-0.5 text-xs"
             >
               {PITCH_DIRECTIONS.map((d) => (
                 <option key={d} value={d}>
@@ -180,7 +180,7 @@ export function FunnyView() {
             <select
               value={s.colors.style}
               onChange={(e) => colors({ style: e.target.value as ColorStyle })}
-              className="rounded bg-neutral-800 px-1.5 py-0.5 text-xs"
+              className="rounded-sm bg-neutral-800 px-1.5 py-0.5 text-xs"
             >
               {COLOR_STYLES.map((c) => (
                 <option key={c} value={c}>
@@ -215,7 +215,7 @@ export function FunnyView() {
             <input
               value={s.seed}
               onChange={(e) => setS({ ...s, seed: e.target.value })}
-              className="w-32 rounded bg-neutral-800 px-2 py-0.5 font-mono text-xs"
+              className="w-32 rounded-sm bg-neutral-800 px-2 py-0.5 font-mono text-xs"
             />
             <span className="text-xs text-neutral-500">{t('funny.seedInfo')}</span>
           </label>

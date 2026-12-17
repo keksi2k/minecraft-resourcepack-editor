@@ -1,3 +1,4 @@
+import { bytesBlob } from '../blob';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Source } from '../assets/AssetStore';
 import { LOCALES, useLocale, useT, type Locale } from '../i18n';
@@ -15,8 +16,8 @@ const BADGE: Record<Source, string> = {
 
 export function SourceBadge({ source }: { source: Source | undefined }) {
   const t = useT();
-  if (!source) return <span className="rounded px-1.5 py-0.5 text-[10px] bg-red-900 text-red-100">{t('source.missing')}</span>;
-  return <span className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${BADGE[source]}`}>{t(`source.${source}`)}</span>;
+  if (!source) return <span className="rounded-sm px-1.5 py-0.5 text-[10px] bg-red-900 text-red-100">{t('source.missing')}</span>;
+  return <span className={`rounded-sm px-1.5 py-0.5 text-[10px] font-medium ${BADGE[source]}`}>{t(`source.${source}`)}</span>;
 }
 
 /** Language picker; lists every registered locale by its own name. */
@@ -29,7 +30,7 @@ export function LanguageSelect() {
       onChange={(e) => setLocale(e.target.value as Locale)}
       title={t('app.language')}
       aria-label={t('app.language')}
-      className="rounded bg-neutral-800 px-2 py-1 text-xs"
+      className="rounded-sm bg-neutral-800 px-2 py-1 text-xs"
     >
       {(Object.entries(LOCALES) as [Locale, (typeof LOCALES)[Locale]][]).map(([code, info]) => (
         <option key={code} value={code}>
@@ -41,7 +42,7 @@ export function LanguageSelect() {
 }
 
 /** Becomes true once the element has scrolled into view (and stays true). */
-export function useInView<T extends Element>(): [React.RefObject<T>, boolean] {
+export function useInView<T extends Element>(): [React.RefObject<T | null>, boolean] {
   const ref = useRef<T>(null);
   const [seen, setSeen] = useState(false);
   useEffect(() => {
@@ -54,7 +55,7 @@ export function useInView<T extends Element>(): [React.RefObject<T>, boolean] {
 }
 
 /** Like useInView, but follows the element in and out of view. */
-export function useVisible<T extends Element>(): [React.RefObject<T>, boolean] {
+export function useVisible<T extends Element>(): [React.RefObject<T | null>, boolean] {
   const ref = useRef<T>(null);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -67,7 +68,7 @@ export function useVisible<T extends Element>(): [React.RefObject<T>, boolean] {
 }
 
 export function downloadBytes(bytes: Uint8Array, path: string) {
-  downloadBlob(new Blob([bytes]), basename(path));
+  downloadBlob(bytesBlob(bytes), basename(path));
 }
 
 export function pickFile(accept: string): Promise<File | undefined> {
@@ -93,7 +94,7 @@ export function pickFiles(accept: string, multiple: boolean): Promise<File[]> {
 
 async function imageSize(bytes: Uint8Array | Blob): Promise<[number, number] | undefined> {
   try {
-    const bmp = await createImageBitmap(bytes instanceof Blob ? bytes : new Blob([bytes]));
+    const bmp = await createImageBitmap(bytes instanceof Blob ? bytes : bytesBlob(bytes));
     const size: [number, number] = [bmp.width, bmp.height];
     bmp.close();
     return size;
@@ -107,7 +108,7 @@ const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
 /** Minecraft only reads PNG textures; JPG, WebP, GIF, BMP … are re-encoded as PNG (pixels unchanged). */
 export async function ensurePng(bytes: Uint8Array): Promise<Uint8Array> {
   if (PNG_SIGNATURE.every((b, i) => bytes[i] === b)) return bytes;
-  const bmp = await createImageBitmap(new Blob([bytes]), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+  const bmp = await createImageBitmap(bytesBlob(bytes), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
   const c = document.createElement('canvas');
   c.width = bmp.width;
   c.height = bmp.height;
@@ -136,7 +137,7 @@ export function Btn({ children, onClick, title, disabled, tone = 'default' }: {
       title={title}
       disabled={disabled}
       onClick={onClick}
-      className={`whitespace-nowrap rounded px-2 py-1 text-xs disabled:opacity-40 disabled:cursor-not-allowed ${tones[tone]}`}
+      className={`whitespace-nowrap rounded-sm px-2 py-1 text-xs disabled:opacity-40 disabled:cursor-not-allowed ${tones[tone]}`}
     >
       {children}
     </button>
@@ -185,7 +186,7 @@ export function AssetActions({ path, source, load, kind, vanillaAvailable, allow
   const replace = run(async () => {
     const file = await pickFile(accept);
     if (!file) return;
-    let bytes = new Uint8Array(await file.arrayBuffer());
+    let bytes: Uint8Array = new Uint8Array(await file.arrayBuffer());
     // Minecraft only plays Ogg Vorbis; other audio is converted.
     if (kind === 'sound') bytes = (await ensureVorbis(bytes)).bytes;
     if (kind === 'texture') {

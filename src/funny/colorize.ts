@@ -1,3 +1,4 @@
+import { bytesBlob } from '../blob';
 import { parseAnimation } from '../render/animation';
 
 export const COLOR_STYLES = ['hue', 'rainbow', 'neon', 'invert'] as const;
@@ -81,7 +82,7 @@ export async function colorizePng(
   strength: number,
   random: () => number,
 ): Promise<Uint8Array> {
-  const bmp = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
+  const bmp = await createImageBitmap(bytesBlob(bytes, 'image/png'));
   const { width, height } = bmp;
   const canvas = document.createElement('canvas');
   canvas.width = width;

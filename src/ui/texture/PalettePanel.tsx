@@ -81,7 +81,7 @@ export function PalettePanel({ current, onPick, onSnap, busy }: { current: RGBA;
     <Section title={t('editor.texture.palettes')}>
       {list.length > 0 && (
         <div className="flex items-center gap-1">
-          <select value={palette ? chosen : ''} onChange={(e) => choose(e.target.value)} aria-label={t('editor.texture.palettes')} className="min-w-0 flex-1 rounded bg-neutral-800 px-1 py-1">
+          <select value={palette ? chosen : ''} onChange={(e) => choose(e.target.value)} aria-label={t('editor.texture.palettes')} className="min-w-0 flex-1 rounded-sm bg-neutral-800 px-1 py-1">
             <option value="">{t('editor.texture.noPalette')}</option>
             {list.map((p) => (
               <option key={p.name} value={p.name}>
@@ -121,7 +121,7 @@ export function PalettePanel({ current, onPick, onSnap, busy }: { current: RGBA;
           onChange={(e) => setLospec(e.target.value)}
           placeholder={t('editor.texture.lospecPlaceholder')}
           aria-label={t('editor.texture.lospecPlaceholder')}
-          className="min-w-0 flex-1 rounded bg-neutral-800 px-1 py-1"
+          className="min-w-0 flex-1 rounded-sm bg-neutral-800 px-1 py-1"
         />
         <Btn onClick={() => void fromLospec()} disabled={loading || !lospec.trim()}>
           {loading ? '…' : t('editor.texture.lospecLoad')}

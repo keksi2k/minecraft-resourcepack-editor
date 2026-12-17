@@ -116,7 +116,7 @@ export function ItemsView() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t('items.search')}
-            className="w-64 rounded bg-neutral-800 px-2 py-1 text-sm outline-none focus:ring-1 focus:ring-emerald-500"
+            className="w-64 rounded-sm bg-neutral-800 px-2 py-1 text-sm outline-hidden focus:ring-1 focus:ring-emerald-500"
           />
           {(
             [
@@ -128,7 +128,7 @@ export function ItemsView() {
             <button
               key={id}
               onClick={() => setFilter(id)}
-              className={`rounded px-2 py-1 text-xs ${filter === id ? 'bg-neutral-600' : 'bg-neutral-800 hover:bg-neutral-700'}`}
+              className={`rounded-sm px-2 py-1 text-xs ${filter === id ? 'bg-neutral-600' : 'bg-neutral-800 hover:bg-neutral-700'}`}
             >
               {label}
             </button>

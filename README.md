@@ -76,7 +76,7 @@ A browser-based editor for **Minecraft Java Edition resource packs**. Load a pac
 
 **Prebuilt release (only Node.js needed):**
 
-1. Install [Node.js](https://nodejs.org) 18.18 or newer.
+1. Install [Node.js](https://nodejs.org) 26 or newer.
 2. Download the ZIP from the [releases page](https://github.com/keksi2k/minecraft-resourcepack-editor/releases) and extract it.
 3. On Windows, double-click **`Start.bat`** (it offers to install Node.js if it's missing). Otherwise run `node serve.mjs` in the extracted folder.
 4. Open http://127.0.0.1:8080.
@@ -169,7 +169,7 @@ npm run serve     # serve dist/ including the sound proxy (port 8080)
 npm run package   # release ZIP to release/
 ```
 
-Every push runs type check, tests and build on Node 20, 22 and 26 (see [`.github/workflows/ci.yml`](.github/workflows/ci.yml)), the end-to-end tests in Chromium, and the resolver test against the real client.jar. Once a week the same test runs against the newest Minecraft release, so breaking game updates show up early.
+Every push runs type check, tests and build on Node 26 (see [`.github/workflows/ci.yml`](.github/workflows/ci.yml)), checks that the release ZIP serves the whole app, and runs the end-to-end tests in Chromium and the resolver test against the real client.jar. Once a week the same test runs against the newest Minecraft release, so breaking game updates show up early.
 
 Check the resolver against a real client.jar:
 

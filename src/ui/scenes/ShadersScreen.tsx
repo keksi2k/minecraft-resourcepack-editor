@@ -78,7 +78,7 @@ export function ShadersScreen({ store }: { store: AssetStore }) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t('scenes.shaders.search')}
-              className="m-2 rounded bg-neutral-800 px-2 py-1 outline-none focus:ring-1 focus:ring-emerald-500"
+              className="m-2 rounded-sm bg-neutral-800 px-2 py-1 outline-hidden focus:ring-1 focus:ring-emerald-500"
             />
             <div className="min-h-0 flex-1 overflow-y-auto px-1 pb-2">
               {grouped.map(([g, list]) =>
@@ -115,7 +115,7 @@ export function ShadersScreen({ store }: { store: AssetStore }) {
           <div className="p-3 text-xs">
             <h2 className="text-base font-semibold">{t('scenes.shaders.title')}</h2>
             <p className="text-neutral-400">{t('scenes.shaders.hint')}</p>
-            <p className="mt-2 rounded bg-amber-950/50 p-2 text-amber-200">{t('scenes.shaders.versionWarning')}</p>
+            <p className="mt-2 rounded-sm bg-amber-950/50 p-2 text-amber-200">{t('scenes.shaders.versionWarning')}</p>
             {file && (
               <div className="mt-3">
                 <AssetActions path={selected} source={store.source(selected)} load={async () => store.get(selected)} kind="file" vanillaAvailable={store.vanilla.has(selected)} />
@@ -145,7 +145,7 @@ function FileButton({ store, file, active, changed, onClick }: { store: AssetSto
   const src = store.source(file.path);
   const name = file.path.replace(/^assets\/[^/]+\/(?:shaders\/(?:core|post|include)\/|post_effect\/)/, '');
   return (
-    <button onClick={onClick} title={file.path} className={`flex w-full items-center gap-1 rounded px-1.5 py-0.5 text-left font-mono ${active ? 'bg-neutral-700' : 'hover:bg-neutral-800'}`}>
+    <button onClick={onClick} title={file.path} className={`flex w-full items-center gap-1 rounded-sm px-1.5 py-0.5 text-left font-mono ${active ? 'bg-neutral-700' : 'hover:bg-neutral-800'}`}>
       <span className="min-w-0 flex-1 truncate">{name}</span>
       {changed && <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />}
       {(src === 'pack' || src === 'edited') && <span className={`h-1.5 w-1.5 rounded-full ${src === 'edited' ? 'bg-amber-500' : 'bg-sky-500'}`} />}
@@ -157,7 +157,7 @@ function PresetRow({ id, read, onApply }: { id: PresetId; read: (path: string) =
   const t = useT();
   const changes = presetChanges(id, read);
   return (
-    <div className="rounded bg-neutral-900 p-2">
+    <div className="rounded-sm bg-neutral-900 p-2">
       <div className="flex items-center gap-2">
         <span className="font-medium">{t(`scenes.shaders.preset.${id}.title`)}</span>
         <span className="ml-auto">
@@ -222,8 +222,8 @@ function EffectPreview({ store, effect, read, drafts }: { store: AssetStore; eff
           {t('scenes.shaders.before')}
         </label>
       </div>
-      <canvas ref={canvas} width={480} height={270} aria-label={t('scenes.shaders.previewLabel')} className="h-[270px] w-[480px] max-w-full rounded bg-black object-contain" />
-      {error && <pre className="max-h-24 w-full overflow-auto whitespace-pre-wrap rounded bg-red-950 p-2 text-[11px] text-red-200">{error}</pre>}
+      <canvas ref={canvas} width={480} height={270} aria-label={t('scenes.shaders.previewLabel')} className="h-[270px] w-[480px] max-w-full rounded-sm bg-black object-contain" />
+      {error && <pre className="max-h-24 w-full overflow-auto whitespace-pre-wrap rounded-sm bg-red-950 p-2 text-[11px] text-red-200">{error}</pre>}
     </div>
   );
 }
@@ -265,7 +265,7 @@ function CodeEditor({ value, onChange, label, onSave }: { value: string; onChang
             requestAnimationFrame(() => el.setSelectionRange(a + 4, a + 4));
           }
         }}
-        className="absolute inset-0 resize-none whitespace-pre bg-transparent p-3 text-transparent caret-white outline-none selection:bg-sky-800/60"
+        className="absolute inset-0 resize-none whitespace-pre bg-transparent p-3 text-transparent caret-white outline-hidden selection:bg-sky-800/60"
       />
     </div>
   );

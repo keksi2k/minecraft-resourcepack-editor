@@ -86,7 +86,7 @@ function SoundLinkChips({ links }: { links: SoundLink[] }) {
             <span className="max-w-[140px] truncate">{name}</span>
           </>
         );
-        const cls = 'flex items-center gap-1 rounded bg-neutral-800 px-1.5 py-0.5 text-[10px]';
+        const cls = 'flex items-center gap-1 rounded-sm bg-neutral-800 px-1.5 py-0.5 text-[10px]';
         return open ? (
           <button key={l.id} onClick={open} title={t('sounds.linkOpen', { name })} className={`${cls} text-neutral-300 hover:bg-neutral-700`}>
             {body}
@@ -189,7 +189,7 @@ function AttributeInput({ label, title, value, min, max, editable, onCommit }: {
         onChange={(e) => setDraft(e.target.value)}
         onBlur={commit}
         onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()}
-        className="w-10 rounded bg-neutral-800 px-1 py-0.5 text-right text-[11px] text-neutral-100 disabled:bg-transparent disabled:text-neutral-400"
+        className="w-10 rounded-sm bg-neutral-800 px-1 py-0.5 text-right text-[11px] text-neutral-100 disabled:bg-transparent disabled:text-neutral-400"
       />
     </label>
   );
@@ -267,7 +267,7 @@ export function SoundEventRow({ event, compact, links }: { event: SoundEvent; co
             )}
           </div>
           {notice && (
-            <div className={`ml-6 mt-1 rounded px-2 py-1 text-[11px] ${notice.error ? 'bg-red-950 text-red-200' : 'bg-neutral-800 text-neutral-300'}`}>
+            <div className={`ml-6 mt-1 rounded-sm px-2 py-1 text-[11px] ${notice.error ? 'bg-red-950 text-red-200' : 'bg-neutral-800 text-neutral-300'}`}>
               {notice.text}
             </div>
           )}
@@ -330,7 +330,7 @@ export function SoundsView() {
             setLimit(PAGE);
           }}
           placeholder={t('sounds.search')}
-          className="w-80 rounded bg-neutral-800 px-2 py-1 text-sm outline-none focus:ring-1 focus:ring-emerald-500"
+          className="w-80 rounded-sm bg-neutral-800 px-2 py-1 text-sm outline-hidden focus:ring-1 focus:ring-emerald-500"
         />
         <label className="flex items-center gap-1 text-xs">
           <input type="checkbox" checked={onlyPack} onChange={(e) => setOnlyPack(e.target.checked)} />
@@ -344,7 +344,7 @@ export function SoundsView() {
               setLinkFilter(e.target.value as LinkFilter);
               setLimit(PAGE);
             }}
-            className="rounded bg-neutral-800 px-1 py-0.5 text-xs"
+            className="rounded-sm bg-neutral-800 px-1 py-0.5 text-xs"
           >
             <option value="all">{t('sounds.linkAll')}</option>
             <option value="blocks">{t('sounds.linkBlocks')}</option>
@@ -355,15 +355,14 @@ export function SoundsView() {
         <span className="ml-auto text-xs text-neutral-500">{t('sounds.events', { count: visible.length })}</span>
       </div>
       {soundsError && (
-        <div className="m-2 flex flex-col gap-2 rounded bg-amber-950 p-3 text-xs text-amber-100">
+        <div className="m-2 flex flex-col gap-2 rounded-sm bg-amber-950 p-3 text-xs text-amber-100">
           <div>{t('sounds.unavailable', { error: soundsError })}</div>
           <div className="flex flex-wrap items-center gap-2">
-            <label className="cursor-pointer rounded bg-neutral-700 px-2 py-1 hover:bg-neutral-600">
+            <label className="cursor-pointer rounded-sm bg-neutral-700 px-2 py-1 hover:bg-neutral-600">
               {t('sounds.pickFolder')}
               <input
                 type="file"
                 className="hidden"
-                // @ts-expect-error non-standard but widely supported directory picker
                 webkitdirectory=""
                 onChange={(e) => {
                   if (!e.target.files) return;
@@ -373,7 +372,7 @@ export function SoundsView() {
               />
             </label>
             <span>{t('sounds.orProxy')}</span>
-            <input value={base} onChange={(e) => setBase(e.target.value)} className="w-72 rounded bg-neutral-800 px-2 py-1" />
+            <input value={base} onChange={(e) => setBase(e.target.value)} className="w-72 rounded-sm bg-neutral-800 px-2 py-1" />
             <Btn
               onClick={() => {
                 setResourcesBase(base);
@@ -390,7 +389,7 @@ export function SoundsView() {
           <SoundEventRow key={e.id} event={e} links={links.get(e.id)} />
         ))}
         {visible.length > limit && (
-          <button onClick={() => setLimit(limit + PAGE)} className="my-3 w-full rounded bg-neutral-800 py-2 text-sm hover:bg-neutral-700">
+          <button onClick={() => setLimit(limit + PAGE)} className="my-3 w-full rounded-sm bg-neutral-800 py-2 text-sm hover:bg-neutral-700">
             {t('sounds.showMore')}
           </button>
         )}

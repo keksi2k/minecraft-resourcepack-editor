@@ -97,7 +97,7 @@ export function ModelEditor({ path, bytes, onDone }: { path: string; bytes: Uint
   const close = () => {
     if (!dirty || confirm(t('editor.unsaved'))) onDone();
   };
-  const keys = useRef<(e: KeyboardEvent) => void>();
+  const keys = useRef<((e: KeyboardEvent) => void) | undefined>(undefined);
   keys.current = (e) => {
     const tag = (e.target as HTMLElement).tagName;
     if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
@@ -176,7 +176,7 @@ export function ModelEditor({ path, bytes, onDone }: { path: string; bytes: Uint
               const tex = typeof v === 'string' && !v.startsWith('#') ? v : undefined;
               return (
                 <div key={k} className="flex items-center gap-1">
-                  {tex ? <TextureThumb store={store!} path={texturePath(tex)} className="checker h-6 w-6 shrink-0 rounded-sm" /> : <span className="h-6 w-6 shrink-0" />}
+                  {tex ? <TextureThumb store={store!} path={texturePath(tex)} className="checker h-6 w-6 shrink-0 rounded-xs" /> : <span className="h-6 w-6 shrink-0" />}
                   <span className="w-16 truncate font-mono text-neutral-400" title={k}>
                     {k}
                   </span>
@@ -218,7 +218,7 @@ export function ModelEditor({ path, bytes, onDone }: { path: string; bytes: Uint
                   <button
                     key={i}
                     onClick={() => setSel(i)}
-                    className={`rounded px-2 py-0.5 font-mono ${i === sel ? 'bg-amber-700' : elementProblems(e).length ? 'bg-red-950 hover:bg-red-900' : 'bg-neutral-800 hover:bg-neutral-700'}`}
+                    className={`rounded-sm px-2 py-0.5 font-mono ${i === sel ? 'bg-amber-700' : elementProblems(e).length ? 'bg-red-950 hover:bg-red-900' : 'bg-neutral-800 hover:bg-neutral-700'}`}
                     title={`${e.from.join(' ')} → ${e.to.join(' ')}`}
                   >
                     {(e as any).name ?? `#${i + 1}`}
@@ -257,7 +257,7 @@ export function ModelEditor({ path, bytes, onDone }: { path: string; bytes: Uint
                         }
                         setElement({ ...element, rotation: { origin: element.rotation?.origin ?? [8, 8, 8], axis: element.rotation?.axis ?? 'y', angle, ...(element.rotation?.rescale ? { rescale: true } : {}) } });
                       }}
-                      className="rounded bg-neutral-800 px-1 py-0.5"
+                      className="rounded-sm bg-neutral-800 px-1 py-0.5"
                     >
                       {ANGLES.map((a) => (
                         <option key={a} value={a}>
@@ -267,7 +267,7 @@ export function ModelEditor({ path, bytes, onDone }: { path: string; bytes: Uint
                     </select>
                     {element.rotation && (
                       <>
-                        <select value={element.rotation.axis ?? 'y'} onChange={(e) => setElement({ ...element, rotation: { ...element.rotation!, axis: e.target.value as 'x' | 'y' | 'z' } })} className="rounded bg-neutral-800 px-1 py-0.5">
+                        <select value={element.rotation.axis ?? 'y'} onChange={(e) => setElement({ ...element, rotation: { ...element.rotation!, axis: e.target.value as 'x' | 'y' | 'z' } })} className="rounded-sm bg-neutral-800 px-1 py-0.5">
                           {(['x', 'y', 'z'] as const).map((a) => (
                             <option key={a} value={a}>
                               {t('modelEditor.axis', { axis: a })}
@@ -324,7 +324,7 @@ function TextField({ value, onCommit, list }: { value: string; onCommit: (v: str
       onChange={(e) => setDraft(e.target.value)}
       onBlur={() => draft.trim() !== value && onCommit(draft.trim())}
       onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()}
-      className="min-w-0 flex-1 rounded bg-neutral-800 px-1 py-0.5 font-mono"
+      className="min-w-0 flex-1 rounded-sm bg-neutral-800 px-1 py-0.5 font-mono"
     />
   );
 }
@@ -353,7 +353,7 @@ function NumberInput({ value, onCommit, label }: { value: number; onCommit: (v: 
           onCommit(Math.round((value + by) * 1000) / 1000);
         }
       }}
-      className="w-14 rounded bg-neutral-800 px-1 py-0.5 text-right font-mono"
+      className="w-14 rounded-sm bg-neutral-800 px-1 py-0.5 text-right font-mono"
     />
   );
 }
@@ -383,7 +383,7 @@ function FaceRow({ face, vars, onChange, label, fallback }: {
         <input type="checkbox" checked={!!face} onChange={(e) => onChange(e.target.checked ? { texture: fallback } : undefined)} />
         <span className="w-12">{label}</span>
       </label>
-      <select value={face?.texture.replace(/^#/, '') ?? ''} disabled={!face} onChange={(e) => face && onChange({ ...face, texture: `#${e.target.value}` })} aria-label={`${label} ${t('modelEditor.texture')}`} className="rounded bg-neutral-800 px-1 py-0.5 font-mono disabled:opacity-40">
+      <select value={face?.texture.replace(/^#/, '') ?? ''} disabled={!face} onChange={(e) => face && onChange({ ...face, texture: `#${e.target.value}` })} aria-label={`${label} ${t('modelEditor.texture')}`} className="rounded-sm bg-neutral-800 px-1 py-0.5 font-mono disabled:opacity-40">
         {face && !vars.includes(face.texture.replace(/^#/, '')) && <option value={face.texture.replace(/^#/, '')}>{face.texture}</option>}
         {vars.map((v) => (
           <option key={v} value={v}>
@@ -394,7 +394,7 @@ function FaceRow({ face, vars, onChange, label, fallback }: {
       <span className="truncate font-mono text-[10px] text-neutral-500" title={t('modelEditor.uvTitle')}>
         {face?.uv ? face.uv.join(' ') : face ? t('modelEditor.uvAuto') : ''}
       </span>
-      <select value={face?.rotation ?? 0} disabled={!face} onChange={(e) => face && onChange({ ...face, rotation: Number(e.target.value) || undefined })} title={t('modelEditor.faceRotation')} className="rounded bg-neutral-800 px-1 py-0.5 disabled:opacity-40">
+      <select value={face?.rotation ?? 0} disabled={!face} onChange={(e) => face && onChange({ ...face, rotation: Number(e.target.value) || undefined })} title={t('modelEditor.faceRotation')} className="rounded-sm bg-neutral-800 px-1 py-0.5 disabled:opacity-40">
         {[0, 90, 180, 270].map((r) => (
           <option key={r} value={r}>
             ↻{r}°
@@ -423,7 +423,7 @@ function NewVariable({ onAdd, taken }: { onAdd: (k: string) => void; taken: stri
         setName('');
       }}
     >
-      <input value={name} onChange={(e) => setName(e.target.value.trim())} placeholder={t('modelEditor.newVariable')} aria-label={t('modelEditor.newVariable')} className="w-32 rounded bg-neutral-800 px-1 py-0.5 font-mono" />
+      <input value={name} onChange={(e) => setName(e.target.value.trim())} placeholder={t('modelEditor.newVariable')} aria-label={t('modelEditor.newVariable')} className="w-32 rounded-sm bg-neutral-800 px-1 py-0.5 font-mono" />
       <Btn onClick={() => ok && (onAdd(name), setName(''))} disabled={!ok}>
         +
       </Btn>

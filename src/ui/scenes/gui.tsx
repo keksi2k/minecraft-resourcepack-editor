@@ -79,7 +79,7 @@ export function GuiCanvas({
   className?: string;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
-  const mouse = useRef<[number, number]>();
+  const mouse = useRef<[number, number] | undefined>(undefined);
   const drawRef = useRef(draw);
   drawRef.current = draw;
   const [redraw, setRedraw] = useState(0);
@@ -125,7 +125,7 @@ export function GuiCanvas({
 }
 
 /** Size of an element, following it as it changes. */
-export function useElementSize<T extends HTMLElement>(): [React.RefObject<T>, [number, number]] {
+export function useElementSize<T extends HTMLElement>(): [React.RefObject<T | null>, [number, number]] {
   const ref = useRef<T>(null);
   const [size, setSize] = useState<[number, number]>([0, 0]);
   useEffect(() => {

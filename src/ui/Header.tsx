@@ -70,7 +70,7 @@ export function Header({ onSearch }: { onSearch: () => void }) {
       </div>
       <FolderBadge />
       {older && (
-        <button onClick={() => setUpgradeOpen(true)} title={t('upgrade.buttonTitle')} className="shrink-0 whitespace-nowrap rounded bg-amber-800 px-2 py-1 text-xs hover:bg-amber-700">
+        <button onClick={() => setUpgradeOpen(true)} title={t('upgrade.buttonTitle')} className="shrink-0 whitespace-nowrap rounded-sm bg-amber-800 px-2 py-1 text-xs hover:bg-amber-700">
           {t('upgrade.button')}
         </button>
       )}
@@ -79,15 +79,15 @@ export function Header({ onSearch }: { onSearch: () => void }) {
           <button
             key={id}
             onClick={() => setTab(id)}
-            className={`whitespace-nowrap rounded px-2 py-1.5 text-sm xl:px-3 ${tab === id ? 'bg-neutral-700' : 'hover:bg-neutral-800'}`}
+            className={`whitespace-nowrap rounded-sm px-2 py-1.5 text-sm xl:px-3 ${tab === id ? 'bg-neutral-700' : 'hover:bg-neutral-800'}`}
           >
             {t(`header.tabs.${id}`)}
           </button>
         ))}
       </nav>
       <div className="ml-auto flex items-center gap-2">
-        <button onClick={onSearch} title={t('palette.open')} className="flex items-center gap-2 rounded bg-neutral-800 px-2 py-1 text-xs text-neutral-400 hover:bg-neutral-700">
-          🔍 <kbd className="hidden whitespace-nowrap rounded bg-neutral-900 px-1 font-mono text-[10px] 2xl:inline">Ctrl K</kbd>
+        <button onClick={onSearch} title={t('palette.open')} className="flex items-center gap-2 rounded-sm bg-neutral-800 px-2 py-1 text-xs text-neutral-400 hover:bg-neutral-700">
+          🔍 <kbd className="hidden whitespace-nowrap rounded-sm bg-neutral-900 px-1 font-mono text-[10px] 2xl:inline">Ctrl K</kbd>
         </button>
         <span className="flex">
           <button onClick={undo} disabled={!undoCount} title={t('palette.undoTitle', { count: undoCount })} className="rounded-l bg-neutral-800 px-2 py-1 text-xs hover:bg-neutral-700 disabled:opacity-30">
@@ -146,13 +146,13 @@ function FolderBadge() {
     folder.status === 'reloaded' ? t('folder.reloaded', { count: folder.reloaded ?? 0 }) : t(`folder.status.${folder.status}`);
   return (
     <div className="flex shrink-0 items-center gap-1 text-xs" title={folder.error ?? t('folder.badgeTitle', { name: folder.name })}>
-      <span className="flex items-center gap-1 whitespace-nowrap rounded bg-neutral-800 px-2 py-1">
-        📁 <span className="max-w-[8rem] truncate">{folder.name}</span> <span className={tone}>· {text}</span>
+      <span className="flex items-center gap-1 whitespace-nowrap rounded-sm bg-neutral-800 px-2 py-1">
+        📁 <span className="max-w-32 truncate">{folder.name}</span> <span className={tone}>· {text}</span>
       </span>
       {folder.status === 'denied' ? (
         <Btn tone="primary" onClick={() => void allowFolder()}>{t('folder.allow')}</Btn>
       ) : (
-        <button onClick={() => void reloadFolder()} title={t('folder.reload')} className="rounded bg-neutral-800 px-2 py-1 hover:bg-neutral-700">
+        <button onClick={() => void reloadFolder()} title={t('folder.reload')} className="rounded-sm bg-neutral-800 px-2 py-1 hover:bg-neutral-700">
           ⟳
         </button>
       )}
@@ -195,12 +195,12 @@ function PackIconButton() {
 
   return (
     <div ref={box} className="relative shrink-0">
-      <button onClick={() => setOpen(!open)} title={t('header.icon.title')} className="group relative block h-10 w-10 overflow-hidden rounded ring-1 ring-neutral-700 hover:ring-emerald-500">
+      <button onClick={() => setOpen(!open)} title={t('header.icon.title')} className="group relative block h-10 w-10 overflow-hidden rounded-sm ring-1 ring-neutral-700 hover:ring-emerald-500">
         {packIcon ? <img src={packIcon} className="pixelated h-full w-full" alt="" /> : <div className="flex h-full w-full items-center justify-center bg-neutral-800 text-lg text-neutral-500">+</div>}
         <span className="absolute inset-0 hidden items-center justify-center bg-black/50 text-sm group-hover:flex">✎</span>
       </button>
       {open && (
-        <div className="absolute left-0 top-12 z-40 flex w-64 flex-col gap-2 rounded bg-neutral-900 p-3 text-xs shadow-xl ring-1 ring-neutral-700">
+        <div className="absolute left-0 top-12 z-40 flex w-64 flex-col gap-2 rounded-sm bg-neutral-900 p-3 text-xs shadow-xl ring-1 ring-neutral-700">
           <div className="font-semibold">{t('header.icon.title')}</div>
           <p className="text-neutral-400">{t('header.icon.hint')}</p>
           <div className="flex flex-wrap gap-1">

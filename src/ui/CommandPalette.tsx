@@ -122,7 +122,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
             } else if (e.key === 'Escape') onClose();
           }}
           placeholder={t('palette.placeholder')}
-          className="border-b border-neutral-800 bg-transparent px-4 py-3 text-sm outline-none"
+          className="border-b border-neutral-800 bg-transparent px-4 py-3 text-sm outline-hidden"
         />
         <div ref={list} className="min-h-0 flex-1 overflow-y-auto py-1">
           {results.map((e, i) => (

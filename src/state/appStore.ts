@@ -1,3 +1,4 @@
+import { bytesBlob } from '../blob';
 import { create } from 'zustand';
 import { LOCALES, t, useLocale } from '../i18n';
 import { AssetStore } from '../assets/AssetStore';
@@ -194,7 +195,7 @@ export const useApp = create<AppState>((set, get) => ({
         gameFormat: vanilla.packFormat,
         packName: pack?.name ?? t('load.newPackName'),
         packMeta: pack?.meta,
-        packIcon: icon ? URL.createObjectURL(new Blob([icon], { type: 'image/png' })) : undefined,
+        packIcon: icon ? URL.createObjectURL(bytesBlob(icon, 'image/png')) : undefined,
         store,
         names: gameNames(store),
         items: listItems(store),
@@ -667,7 +668,7 @@ function refreshIcon() {
   const { store, packIcon } = useApp.getState();
   if (packIcon) URL.revokeObjectURL(packIcon);
   const icon = store?.get('pack.png');
-  useApp.setState({ packIcon: icon ? URL.createObjectURL(new Blob([icon], { type: 'image/png' })) : undefined });
+  useApp.setState({ packIcon: icon ? URL.createObjectURL(bytesBlob(icon, 'image/png')) : undefined });
 }
 
 /** Puts files back to a recorded edit state (`undefined` = not edited). */

@@ -53,7 +53,7 @@ export function ShrinkPanel() {
         {SHRINK_STEPS.map((step) => {
           const n = candidates.files[step].length;
           return (
-            <label key={step} className={`flex gap-2 rounded bg-neutral-900 px-3 py-2 ${!n || blocked(step) ? 'opacity-60' : ''}`}>
+            <label key={step} className={`flex gap-2 rounded-sm bg-neutral-900 px-3 py-2 ${!n || blocked(step) ? 'opacity-60' : ''}`}>
               <input
                 type="checkbox"
                 className="mt-0.5"
@@ -102,7 +102,7 @@ export function ShrinkPanel() {
           </Btn>
         )}
         {progress && (
-          <div className="h-1.5 w-48 overflow-hidden rounded bg-neutral-800">
+          <div className="h-1.5 w-48 overflow-hidden rounded-sm bg-neutral-800">
             <div className="h-full bg-emerald-500" style={{ width: `${(progress[0] / Math.max(1, progress[1])) * 100}%` }} />
           </div>
         )}
@@ -110,7 +110,7 @@ export function ShrinkPanel() {
       {error && <p className="text-red-400">{error}</p>}
 
       {outcome && (
-        <div className="rounded bg-neutral-900 p-3">
+        <div className="rounded-sm bg-neutral-900 p-3">
           <p className="font-semibold text-emerald-300">
             {t('shrink.done', { saved: formatBytes(saved), percent: Math.round((saved / Math.max(1, outcome.total)) * 100), count: outcome.changes.size })}
           </p>

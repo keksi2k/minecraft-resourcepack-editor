@@ -44,7 +44,7 @@ export function ExportCheck({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="flex max-h-[85vh] w-full max-w-3xl flex-col rounded bg-neutral-900 text-sm shadow-2xl ring-1 ring-neutral-700">
+      <div className="flex max-h-[85vh] w-full max-w-3xl flex-col rounded-sm bg-neutral-900 text-sm shadow-2xl ring-1 ring-neutral-700">
         <div className="border-b border-neutral-800 p-4">
           <h2 className="text-base font-semibold">{t('check.title')}</h2>
           <p className="mt-1 text-xs text-neutral-400">
@@ -68,7 +68,7 @@ export function ExportCheck({
                 {!hidden && (
                   <ul className="flex flex-col gap-1.5">
                     {list.map((issue, i) => (
-                      <li key={i} className="rounded bg-neutral-950 px-2 py-1.5 text-xs">
+                      <li key={i} className="rounded-sm bg-neutral-950 px-2 py-1.5 text-xs">
                         <div className={STYLE[level]}>{t(`check.issues.${issue.code}` as MessageKey, issue.vars)}</div>
                         {issue.path && (
                           <button onClick={() => open(issue.path!)} className="break-all text-left font-mono text-[11px] text-neutral-400 hover:text-emerald-300" title={t('check.show')}>

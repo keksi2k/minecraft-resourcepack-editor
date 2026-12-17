@@ -109,7 +109,7 @@ export function BlockStateEditor({ path, bytes, onDone }: { path: string; bytes:
   const close = () => {
     if (!dirty || confirm(t('editor.unsaved'))) onDone();
   };
-  const keys = useRef<(e: KeyboardEvent) => void>();
+  const keys = useRef<((e: KeyboardEvent) => void) | undefined>(undefined);
   keys.current = (e) => {
     const tag = (e.target as HTMLElement).tagName;
     if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
@@ -191,7 +191,7 @@ export function BlockStateEditor({ path, bytes, onDone }: { path: string; bytes:
             {Object.entries(props).map(([k, vs]) => (
               <label key={k} className="contents">
                 <span className="font-mono text-neutral-400">{k}</span>
-                <select value={state[k]} onChange={(e) => setPicked({ ...picked, [k]: e.target.value })} className="rounded bg-neutral-800 px-1 py-0.5 font-mono">
+                <select value={state[k]} onChange={(e) => setPicked({ ...picked, [k]: e.target.value })} className="rounded-sm bg-neutral-800 px-1 py-0.5 font-mono">
                   {vs.map((v) => (
                     <option key={v} value={v}>
                       {v}
@@ -207,7 +207,7 @@ export function BlockStateEditor({ path, bytes, onDone }: { path: string; bytes:
           {multipart ? (
             <div className="flex flex-col gap-2">
               {cases.map((c, i) => (
-                <div key={i} className={`rounded p-2 ${matching.has(i) ? 'bg-emerald-950/60 ring-1 ring-emerald-700' : 'bg-neutral-900'}`}>
+                <div key={i} className={`rounded-sm p-2 ${matching.has(i) ? 'bg-emerald-950/60 ring-1 ring-emerald-700' : 'bg-neutral-900'}`}>
                   <div className="mb-1.5 flex items-center gap-1">
                     <span className="font-semibold text-neutral-300">{t('blockstate.case', { n: i + 1 })}</span>
                     {matching.has(i) && <span className="text-emerald-400">{t('blockstate.shown')}</span>}
@@ -245,7 +245,7 @@ export function BlockStateEditor({ path, bytes, onDone }: { path: string; bytes:
           ) : (
             <div className="flex flex-col gap-2">
               {Object.entries(def.variants ?? {}).map(([key, v]) => (
-                <div key={key} className={`rounded p-2 ${key === matchKey ? 'bg-emerald-950/60 ring-1 ring-emerald-700' : 'bg-neutral-900'}`}>
+                <div key={key} className={`rounded-sm p-2 ${key === matchKey ? 'bg-emerald-950/60 ring-1 ring-emerald-700' : 'bg-neutral-900'}`}>
                   <div className="mb-1.5 flex items-center gap-1">
                     <button
                       onClick={() => setPicked({ ...picked, ...parseKey(key) })}
@@ -292,16 +292,16 @@ function ApplyFields({ value, extra, onChange }: { value: BlockVariant; extra: n
         onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()}
         aria-label={t('blockstate.model')}
         spellCheck={false}
-        className="min-w-0 flex-1 rounded bg-neutral-800 px-1 py-0.5 font-mono"
+        className="min-w-0 flex-1 rounded-sm bg-neutral-800 px-1 py-0.5 font-mono"
       />
-      <select value={value.y ?? 0} onChange={(e) => onChange({ ...value, y: Number(e.target.value) })} title={t('variants.rotateY')} className="rounded bg-neutral-800 px-1 py-0.5">
+      <select value={value.y ?? 0} onChange={(e) => onChange({ ...value, y: Number(e.target.value) })} title={t('variants.rotateY')} className="rounded-sm bg-neutral-800 px-1 py-0.5">
         {ROTATIONS.map((r) => (
           <option key={r} value={r}>
             ↻{r}°
           </option>
         ))}
       </select>
-      <select value={value.x ?? 0} onChange={(e) => onChange({ ...value, x: Number(e.target.value) })} title={t('variants.rotateX')} className="rounded bg-neutral-800 px-1 py-0.5">
+      <select value={value.x ?? 0} onChange={(e) => onChange({ ...value, x: Number(e.target.value) })} title={t('variants.rotateX')} className="rounded-sm bg-neutral-800 px-1 py-0.5">
         {ROTATIONS.map((r) => (
           <option key={r} value={r}>
             ⤾{r}°
@@ -336,7 +336,7 @@ function ConditionEditor({ condition, props, onChange }: { condition: Condition;
       {condition.map((group, i) => {
         const free = Object.keys(props).filter((k) => !(k in group));
         return (
-          <div key={i} className="rounded border border-neutral-800 p-1.5">
+          <div key={i} className="rounded-sm border border-neutral-800 p-1.5">
             {i > 0 && <div className="mb-1 text-[10px] font-semibold uppercase text-amber-400">{t('blockstate.or')}</div>}
             {Object.entries(group).map(([k, vs]) => (
               <div key={k} className="mb-1 flex flex-wrap items-center gap-1">
@@ -350,7 +350,7 @@ function ConditionEditor({ condition, props, onChange }: { condition: Condition;
                       key={v}
                       onClick={() => set(i, { ...group, [k]: on ? vs.filter((x) => x !== v) : [...vs, v] })}
                       aria-pressed={on}
-                      className={`rounded px-1.5 py-0.5 font-mono text-[11px] ${on ? 'bg-sky-800' : 'bg-neutral-800 text-neutral-500 hover:bg-neutral-700'}`}
+                      className={`rounded-sm px-1.5 py-0.5 font-mono text-[11px] ${on ? 'bg-sky-800' : 'bg-neutral-800 text-neutral-500 hover:bg-neutral-700'}`}
                     >
                       {v}
                     </button>
@@ -374,7 +374,7 @@ function ConditionEditor({ condition, props, onChange }: { condition: Condition;
                   value=""
                   onChange={(e) => e.target.value && set(i, { ...group, [e.target.value]: [props[e.target.value][0]] })}
                   aria-label={t('blockstate.addProperty')}
-                  className="rounded bg-neutral-800 px-1 py-0.5"
+                  className="rounded-sm bg-neutral-800 px-1 py-0.5"
                 >
                   <option value="">{t('blockstate.addProperty')}</option>
                   {free.map((k) => (

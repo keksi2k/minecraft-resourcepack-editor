@@ -57,7 +57,7 @@ export function MobLookPanel({ store, mob, value, onChange }: { store: AssetStor
     const item = caps.body === 'horse_body' ? `${ITEM_MATERIAL[path] ?? path}_horse_armor` : caps.body === 'nautilus_body' ? `${ITEM_MATERIAL[path] ?? path}_nautilus_armor` : caps.body === 'wolf_body' ? 'wolf_armor' : path;
     return names[`item.minecraft.${item}`] ?? names[`block.minecraft.${item}`] ?? pretty(id);
   };
-  const select = 'min-w-0 max-w-56 rounded bg-neutral-800 px-1 py-0.5';
+  const select = 'min-w-0 max-w-56 rounded-sm bg-neutral-800 px-1 py-0.5';
   const row = (label: string, control: React.ReactNode, key?: string) => (
     <label key={key} className="flex items-center gap-2">
       <span className="w-28 shrink-0 text-neutral-400">{label}</span>

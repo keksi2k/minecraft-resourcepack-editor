@@ -34,14 +34,14 @@ export function UVTemplateExport({ store, template, texture, name }: { store: As
   const preview = useMemo(() => canvas?.toDataURL(), [canvas]);
 
   return (
-    <div className="flex flex-col gap-2 rounded bg-neutral-950 p-2 text-xs">
-      {preview && <img src={preview} alt="" className="checker pixelated w-full rounded" style={{ aspectRatio: `${w} / ${h}` }} draggable={false} />}
+    <div className="flex flex-col gap-2 rounded-sm bg-neutral-950 p-2 text-xs">
+      {preview && <img src={preview} alt="" className="checker pixelated w-full rounded-sm" style={{ aspectRatio: `${w} / ${h}` }} draggable={false} />}
       <div className="flex flex-wrap items-center gap-2">
-        <select value={mode} onChange={(e) => setMode(e.target.value as 'blank' | 'texture')} className="rounded bg-neutral-800 px-1 py-0.5">
+        <select value={mode} onChange={(e) => setMode(e.target.value as 'blank' | 'texture')} className="rounded-sm bg-neutral-800 px-1 py-0.5">
           <option value="blank">{t('uvTemplate.blank')}</option>
           <option value="texture">{t('uvTemplate.overTexture')}</option>
         </select>
-        <select value={scale} onChange={(e) => setScale(+e.target.value)} className="rounded bg-neutral-800 px-1 py-0.5" title={t('uvTemplate.scaleTitle')}>
+        <select value={scale} onChange={(e) => setScale(+e.target.value)} className="rounded-sm bg-neutral-800 px-1 py-0.5" title={t('uvTemplate.scaleTitle')}>
           {SCALES.map((s) => (
             <option key={s} value={s}>
               ×{s} ({w * s}×{h * s})
@@ -69,7 +69,7 @@ export function ModelUVTemplates({ store, models, name, revision }: { store: Ass
   return (
     <div className="flex flex-col gap-2">
       {ids.length > 1 && (
-        <select value={id} onChange={(e) => setPicked(e.target.value)} className="rounded bg-neutral-800 px-1 py-0.5 font-mono text-[11px]" title={t('uvTemplate.textureTitle')}>
+        <select value={id} onChange={(e) => setPicked(e.target.value)} className="rounded-sm bg-neutral-800 px-1 py-0.5 font-mono text-[11px]" title={t('uvTemplate.textureTitle')}>
           {ids.map((x) => (
             <option key={x} value={x}>
               {textureLabel(x)}

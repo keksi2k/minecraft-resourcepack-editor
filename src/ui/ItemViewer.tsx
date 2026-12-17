@@ -66,7 +66,7 @@ export function ObjectViewer({ build, buildKey, fit, onPick, marker, animate }: 
 
   return (
     <Canvas
-      className="checker rounded"
+      className="checker rounded-sm"
       camera={{ position: [1.1, 0.8, 1.5], fov: 40, near: 0.01, far: 100 }}
       gl={{ antialias: true, preserveDrawingBuffer: true }}
       onCreated={({ gl }) => (gl.outputColorSpace = THREE.SRGBColorSpace)}

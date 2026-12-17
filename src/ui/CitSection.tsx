@@ -42,7 +42,7 @@ export function CitSection({ store, item }: { store: AssetStore; item: ItemEntry
           const done = !!r.exactName && named.rules.some((n) => n.names.includes(r.exactName!));
           const textures = [r.texture, ...Object.values(r.textures)].filter((x): x is string => !!x && store.has(texturePath(x)));
           return (
-            <div key={r.file} className="rounded bg-neutral-950 p-2 text-xs">
+            <div key={r.file} className="rounded-sm bg-neutral-950 p-2 text-xs">
               <div className="break-all font-mono text-[11px] text-neutral-500">{r.file.replace(/^assets\/[^/]+\//, '')}</div>
               <ul className="my-1 text-neutral-300">
                 {r.conditions.map(([k, v]) => (

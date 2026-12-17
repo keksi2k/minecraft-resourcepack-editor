@@ -299,7 +299,7 @@ export function HudScreen({ store }: { store: AssetStore }) {
             <p className="text-xs text-neutral-400">{t('scenes.hud.hint')}</p>
             <div className="mt-3 flex flex-wrap gap-1">
               {MODES.map((id) => (
-                <button key={id} onClick={() => setMode(id)} className={`rounded px-2 py-1 text-xs ${mode === id ? 'bg-emerald-700' : 'bg-neutral-800 hover:bg-neutral-700'}`}>
+                <button key={id} onClick={() => setMode(id)} className={`rounded-sm px-2 py-1 text-xs ${mode === id ? 'bg-emerald-700' : 'bg-neutral-800 hover:bg-neutral-700'}`}>
                   {t(`scenes.hud.modes.${id}` as MessageKey)}
                 </button>
               ))}
@@ -313,7 +313,7 @@ export function HudScreen({ store }: { store: AssetStore }) {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={t('items.search')}
-                  className="min-w-0 flex-1 rounded bg-neutral-800 px-2 py-1 text-xs outline-none focus:ring-1 focus:ring-emerald-500"
+                  className="min-w-0 flex-1 rounded-sm bg-neutral-800 px-2 py-1 text-xs outline-hidden focus:ring-1 focus:ring-emerald-500"
                 />
                 <Btn onClick={() => (setSlot(picking, undefined), setPicking(undefined))}>{t('scenes.hud.empty')}</Btn>
                 <Btn onClick={() => setPicking(undefined)}>✕</Btn>
@@ -327,7 +327,7 @@ export function HudScreen({ store }: { store: AssetStore }) {
                       setSlot(picking, { id: item.id });
                       setPicking(undefined);
                     }}
-                    className="rounded bg-neutral-800 p-0.5 hover:bg-neutral-700"
+                    className="rounded-sm bg-neutral-800 p-0.5 hover:bg-neutral-700"
                   >
                     <ItemThumb store={store} item={item} className="aspect-square w-full" />
                   </button>

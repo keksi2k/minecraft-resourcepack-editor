@@ -35,7 +35,7 @@ Der Editor läuft immer im Browser. Node.js liefert nur die Seite aus und leitet
 
 | | Minimum | Hinweis |
 | --- | --- | --- |
-| **Node.js** | 18.18 | Empfohlen: aktuelle LTS-Version (20 oder 22) |
+| **Node.js** | 26 | die aktuelle LTS-Version |
 | **Browser** | aktuelles Chrome, Edge, Firefox oder Opera | WebGL muss aktiv sein. Safari ist nicht getestet und spielt `.ogg`-Sounds je nach Version nicht ab. |
 | **Speicher** | ca. 100 MB frei im Browser-Speicher | für die Vanilla-Dateien pro Minecraft-Version |
 | **Internet** | beim ersten Öffnen einer Version | lädt die client.jar (~40 MB) von Mojang, danach aus dem Cache |
@@ -52,7 +52,7 @@ Prüfe zuerst, ob Node.js schon da ist. Öffne ein Terminal (Windows: *PowerShel
 node -v
 ```
 
-Zeigt das `v18.18.0` oder höher, bist du fertig und kannst diesen Abschnitt überspringen.
+Zeigt das `v26.0.0` oder höher, bist du fertig und kannst diesen Abschnitt überspringen.
 
 ### Windows
 
@@ -233,7 +233,7 @@ server {
 Eine `Dockerfile` im entpackten Release-Ordner:
 
 ```dockerfile
-FROM node:22-alpine
+FROM node:26-alpine
 WORKDIR /app
 COPY . .
 EXPOSE 8080
@@ -338,7 +338,7 @@ Ein neu hinzugefügter Layer erscheint erst in der App, wenn er in `src/entities
 Node.js ist nicht installiert oder das Terminal war schon vor der Installation offen. Terminal schließen und neu öffnen, dann `node -v` prüfen.
 
 **`SyntaxError` oder ähnliche Fehler beim Start von `serve.mjs`**
-Node.js ist zu alt. `node -v` muss mindestens `v18.18.0` zeigen.
+Node.js ist zu alt. `node -v` muss mindestens `v26.0.0` zeigen.
 
 **Der Server startet, aber die Seite lädt endlos**
 Editor 1.3.0 und älter bleiben unter Node.js 26 hängen, sobald der Browser eine Verbindung wiederverwendet. Auf 1.4.0 oder neuer aktualisieren.

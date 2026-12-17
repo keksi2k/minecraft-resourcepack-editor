@@ -58,7 +58,7 @@ export function TooltipScreen({ store }: { store: AssetStore }) {
             <p className="text-xs text-neutral-400">{t('scenes.tooltip.hint')}</p>
             <label className="mt-3 flex items-center gap-2 text-xs">
               <span className="w-16 text-neutral-400">{t('scenes.tooltip.style')}</span>
-              <select value={style} onChange={(e) => setStyle(e.target.value)} className="min-w-0 flex-1 rounded bg-neutral-800 px-1 py-0.5">
+              <select value={style} onChange={(e) => setStyle(e.target.value)} className="min-w-0 flex-1 rounded-sm bg-neutral-800 px-1 py-0.5">
                 <option value="">{t('scenes.tooltip.defaultStyle')}</option>
                 {styles.map((s) => (
                   <option key={s} value={s}>
@@ -69,7 +69,7 @@ export function TooltipScreen({ store }: { store: AssetStore }) {
             </label>
             <label className="mt-2 flex items-center gap-2 text-xs">
               <span className="w-16 text-neutral-400">{t('scenes.tooltip.rarity')}</span>
-              <select value={rarity} onChange={(e) => setRarity(e.target.value as Rarity)} className="min-w-0 flex-1 rounded bg-neutral-800 px-1 py-0.5">
+              <select value={rarity} onChange={(e) => setRarity(e.target.value as Rarity)} className="min-w-0 flex-1 rounded-sm bg-neutral-800 px-1 py-0.5">
                 {(Object.keys(RARITY) as Rarity[]).map((r) => (
                   <option key={r} value={r}>
                     {t(`scenes.tooltip.rarities.${r}`)}
@@ -83,10 +83,10 @@ export function TooltipScreen({ store }: { store: AssetStore }) {
               rows={6}
               spellCheck={false}
               aria-label={t('scenes.tooltip.text')}
-              className="mt-2 w-full rounded bg-neutral-800 p-2 font-mono text-xs"
+              className="mt-2 w-full rounded-sm bg-neutral-800 p-2 font-mono text-xs"
             />
             <p className="text-[11px] text-neutral-500">{t('scenes.tooltip.textHint')}</p>
-            {style && <p className="mt-2 rounded bg-neutral-900 p-2 font-mono text-[11px] text-neutral-300">/give @s diamond_sword[tooltip_style="{style}"]</p>}
+            {style && <p className="mt-2 rounded-sm bg-neutral-900 p-2 font-mono text-[11px] text-neutral-300">/give @s diamond_sword[tooltip_style="{style}"]</p>}
           </div>
           <Section title={t('scenes.tooltip.background')}>
             <TextureRow store={store} id={ids[0]} />

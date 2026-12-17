@@ -1,3 +1,4 @@
+import { bytesBlob } from '../blob';
 import * as THREE from 'three';
 import type { AssetStore } from '../assets/AssetStore';
 import { parseMixTexture, texturePath, type MixLayer } from '../models/resourceLocation';
@@ -49,7 +50,7 @@ function missingTexture(): TexInfo {
 }
 
 async function decode(bytes: Uint8Array, mcmeta: any): Promise<TexInfo> {
-  return decodeBitmap(await createImageBitmap(new Blob([bytes], { type: 'image/png' })), mcmeta);
+  return decodeBitmap(await createImageBitmap(bytesBlob(bytes, 'image/png')), mcmeta);
 }
 
 async function decodeBitmap(bmp: ImageBitmap, mcmeta: any): Promise<TexInfo> {
@@ -89,7 +90,7 @@ async function decodeBitmap(bmp: ImageBitmap, mcmeta: any): Promise<TexInfo> {
 
 /** Exact pixels of a PNG: palette colours must match the template's to the bit. */
 async function readPixels(store: AssetStore, path: string): Promise<ImageData> {
-  const bmp = await createImageBitmap(new Blob([store.get(path)!], { type: 'image/png' }), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+  const bmp = await createImageBitmap(bytesBlob(store.get(path)!, 'image/png'), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
   const g = canvasOf(bmp.width, bmp.height).getContext('2d', { willReadFrequently: true })!;
   g.drawImage(bmp, 0, 0);
   bmp.close();
@@ -228,7 +229,7 @@ export async function previewTexture(store: AssetStore, path: string) {
   const original = g.getImageData(0, 0, target.width, target.height);
   const apply = (data: Uint8ClampedArray, width: number, height: number) => {
     if (width !== target.width || height !== target.height) return;
-    g.putImageData(new ImageData(data, width, height), 0, 0);
+    g.putImageData(new ImageData(data as Uint8ClampedArray<ArrayBuffer>, width, height), 0, 0);
     if (info.sheet && info.animation) {
       drawAnimationFrame(info.canvas.getContext('2d')!, info.sheet, info.animation, 0);
       info.invalidate?.();

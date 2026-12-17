@@ -76,7 +76,7 @@ Ein Editor für **Minecraft-Java-Resourcepacks**, der komplett im Browser läuft
 
 **Fertiges Release (nur Node.js nötig):**
 
-1. [Node.js](https://nodejs.org) 18.18 oder neuer installieren.
+1. [Node.js](https://nodejs.org) 26 oder neuer installieren.
 2. Das ZIP von der [Releases-Seite](https://github.com/keksi2k/minecraft-resourcepack-editor/releases) herunterladen und entpacken.
 3. Unter Windows **`Start.bat`** doppelklicken (bietet an, Node.js zu installieren, falls es fehlt), sonst im entpackten Ordner `node serve.mjs` ausführen.
 4. http://127.0.0.1:8080 öffnen.
@@ -169,7 +169,7 @@ npm run serve     # dist/ inkl. Sound-Proxy ausliefern (Port 8080)
 npm run package   # Release-ZIP nach release/
 ```
 
-Jeder Push prüft Typen, Tests und Build auf Node 20, 22 und 26 (siehe [`.github/workflows/ci.yml`](.github/workflows/ci.yml)), lässt die End-to-End-Tests in Chromium und den Resolver-Test gegen die echte client.jar laufen. Einmal pro Woche läuft derselbe Test gegen die neueste Minecraft-Version, damit Spiel-Updates, die etwas kaputtmachen, früh auffallen.
+Jeder Push prüft Typen, Tests und Build auf Node 26 (siehe [`.github/workflows/ci.yml`](.github/workflows/ci.yml)) und ob das Release-ZIP die ganze App ausliefert, und lässt die End-to-End-Tests in Chromium und den Resolver-Test gegen die echte client.jar laufen. Einmal pro Woche läuft derselbe Test gegen die neueste Minecraft-Version, damit Spiel-Updates, die etwas kaputtmachen, früh auffallen.
 
 Den Resolver gegen eine echte client.jar prüfen:
 

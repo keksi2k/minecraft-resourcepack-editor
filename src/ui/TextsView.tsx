@@ -22,7 +22,7 @@ export function TextsView() {
     <div className="flex h-full">
       <nav className="w-52 shrink-0 overflow-y-auto border-r border-neutral-800 p-2 text-sm">
         {(['description', 'splashes', 'lang', 'overlays'] as const).map((s) => (
-          <button key={s} onClick={() => setSection(s)} className={`block w-full rounded px-2 py-1 text-left ${section === s ? 'bg-neutral-700' : 'hover:bg-neutral-800'}`}>
+          <button key={s} onClick={() => setSection(s)} className={`block w-full rounded-sm px-2 py-1 text-left ${section === s ? 'bg-neutral-700' : 'hover:bg-neutral-800'}`}>
             {t(`texts.sections.${s}`)}
           </button>
         ))}
@@ -60,7 +60,7 @@ export function Formatted({ text, className = '' }: { text: string; className?: 
 }
 
 /** Buttons that insert § colour and format codes at the cursor of a text field. */
-export function CodeBar({ target, onInsert }: { target: React.RefObject<HTMLInputElement | HTMLTextAreaElement>; onInsert: (next: string) => void }) {
+export function CodeBar({ target, onInsert }: { target: React.RefObject<HTMLInputElement | HTMLTextAreaElement | null>; onInsert: (next: string) => void }) {
   const t = useT();
   const insert = (code: string) => {
     const el = target.current;
@@ -80,17 +80,17 @@ export function CodeBar({ target, onInsert }: { target: React.RefObject<HTMLInpu
           key={code}
           onClick={() => insert(`§${code}`)}
           title={`§${code} ${t(`texts.colors.${c.name}` as MessageKey)}`}
-          className="h-5 w-5 rounded-sm ring-1 ring-neutral-700 hover:ring-white"
+          className="h-5 w-5 rounded-xs ring-1 ring-neutral-700 hover:ring-white"
           style={{ background: c.hex }}
         />
       ))}
       <span className="mx-1 text-neutral-600">|</span>
       {Object.entries(FORMAT_CODES).map(([code, f]) => (
-        <button key={code} onClick={() => insert(`§${code}`)} title={`§${code}`} className="rounded bg-neutral-800 px-1.5 py-0.5 text-[11px] hover:bg-neutral-700">
+        <button key={code} onClick={() => insert(`§${code}`)} title={`§${code}`} className="rounded-sm bg-neutral-800 px-1.5 py-0.5 text-[11px] hover:bg-neutral-700">
           {t(`texts.formats.${f}`)}
         </button>
       ))}
-      <button onClick={() => insert('§r')} title="§r" className="rounded bg-neutral-800 px-1.5 py-0.5 text-[11px] hover:bg-neutral-700">
+      <button onClick={() => insert('§r')} title="§r" className="rounded-sm bg-neutral-800 px-1.5 py-0.5 text-[11px] hover:bg-neutral-700">
         {t('texts.formats.reset')}
       </button>
     </div>
@@ -142,11 +142,11 @@ function DescriptionEditor() {
         onChange={(e) => setDraft(e.target.value)}
         rows={3}
         spellCheck={false}
-        className="w-full rounded bg-neutral-800 p-2 font-mono text-sm outline-none focus:ring-1 focus:ring-emerald-500"
+        className="w-full rounded-sm bg-neutral-800 p-2 font-mono text-sm outline-hidden focus:ring-1 focus:ring-emerald-500"
       />
       <div>
         <div className="mb-1 text-xs text-neutral-400">{t('texts.preview')}</div>
-        <div className="flex items-start gap-3 rounded bg-[#1e1e1e] p-3 ring-1 ring-neutral-800">
+        <div className="flex items-start gap-3 rounded-sm bg-[#1e1e1e] p-3 ring-1 ring-neutral-800">
           {packIcon ? <img src={packIcon} className="pixelated h-16 w-16" alt="" /> : <div className="h-16 w-16 bg-neutral-700" />}
           <div className="min-w-0 text-[15px] leading-tight">
             <div className="text-white">{packName}</div>
@@ -197,7 +197,7 @@ function SplashEditor() {
         <p className="text-xs text-neutral-400">{t('texts.splashes.hint')}</p>
         {!store?.vanilla.has(SPLASHES) && <p className="text-xs text-amber-400">{t('texts.splashes.noVanilla')}</p>}
       </div>
-      <div className="flex h-24 items-center justify-center overflow-hidden rounded bg-gradient-to-b from-sky-900 to-neutral-900 ring-1 ring-neutral-800">
+      <div className="flex h-24 items-center justify-center overflow-hidden rounded-sm bg-linear-to-b from-sky-900 to-neutral-900 ring-1 ring-neutral-800">
         <span className="-rotate-12 text-lg font-bold drop-shadow-[2px_2px_0_#3f3f00]" style={{ color: '#ffff55' }}>
           <Formatted text={sample} />
         </span>
@@ -213,7 +213,7 @@ function SplashEditor() {
         onChange={(e) => setDraft(e.target.value)}
         rows={18}
         spellCheck={false}
-        className="w-full rounded bg-neutral-800 p-2 font-mono text-xs outline-none focus:ring-1 focus:ring-emerald-500"
+        className="w-full rounded-sm bg-neutral-800 p-2 font-mono text-xs outline-hidden focus:ring-1 focus:ring-emerald-500"
       />
       <div className="flex gap-2">
         <Btn tone="primary" onClick={() => setFile(SPLASHES, encoder.encode(draft))} disabled={draft === current}>{t('texts.save')}</Btn>
@@ -295,7 +295,7 @@ function LangEditor() {
         <p className="text-xs text-neutral-400">{t('texts.lang.hint')}</p>
       </div>
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        <select value={code} onChange={(e) => setCode(e.target.value)} className="rounded bg-neutral-800 px-2 py-1">
+        <select value={code} onChange={(e) => setCode(e.target.value)} className="rounded-sm bg-neutral-800 px-2 py-1">
           {codes.map((c) => (
             <option key={c} value={c}>
               {c}
@@ -307,13 +307,13 @@ function LangEditor() {
           onChange={(e) => setOther(e.target.value.toLowerCase())}
           onKeyDown={(e) => e.key === 'Enter' && /^[a-z]{2,3}_[a-z]{2,3}$/.test(other) && (setCode(other), setOther(''))}
           placeholder={t('texts.lang.otherPlaceholder')}
-          className="w-36 rounded bg-neutral-800 px-2 py-1"
+          className="w-36 rounded-sm bg-neutral-800 px-2 py-1"
         />
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t('texts.lang.search')}
-          className="w-72 rounded bg-neutral-800 px-2 py-1 outline-none focus:ring-1 focus:ring-emerald-500"
+          className="w-72 rounded-sm bg-neutral-800 px-2 py-1 outline-hidden focus:ring-1 focus:ring-emerald-500"
         />
         <label className="flex items-center gap-1">
           <input type="checkbox" checked={onlyChanged} onChange={(e) => setOnlyChanged(e.target.checked)} />
@@ -332,7 +332,7 @@ function LangEditor() {
         ))}
       </div>
       {rows.length > limit && (
-        <button onClick={() => setLimit(limit + PAGE)} className="w-full rounded bg-neutral-800 py-2 text-sm hover:bg-neutral-700">
+        <button onClick={() => setLimit(limit + PAGE)} className="w-full rounded-sm bg-neutral-800 py-2 text-sm hover:bg-neutral-700">
           {t('textures.showMore', { count: Math.min(PAGE, rows.length - limit) })}
         </button>
       )}
@@ -366,7 +366,7 @@ function LangRow({ k, reference, value, onCommit }: { k: string; reference: stri
         onChange={(e) => setDraft(e.target.value)}
         onBlur={commit}
         onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()}
-        className={`rounded px-1.5 py-1 outline-none focus:ring-1 focus:ring-emerald-500 ${value !== undefined ? 'bg-amber-950/60 ring-1 ring-amber-700' : 'bg-neutral-800'}`}
+        className={`rounded-sm px-1.5 py-1 outline-hidden focus:ring-1 focus:ring-emerald-500 ${value !== undefined ? 'bg-amber-950/60 ring-1 ring-amber-700' : 'bg-neutral-800'}`}
       />
     </>
   );

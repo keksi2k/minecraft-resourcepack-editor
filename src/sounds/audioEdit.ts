@@ -199,7 +199,7 @@ async function renderOffline(
   const len = Math.max(1, clipLength(c) + Math.round(tail * c.sampleRate));
   const ctx = new OfflineAudioContext(c.channels.length, len, c.sampleRate);
   const buf = ctx.createBuffer(c.channels.length, Math.max(1, clipLength(c)), c.sampleRate);
-  c.channels.forEach((ch, i) => buf.copyToChannel(ch, i));
+  c.channels.forEach((ch, i) => buf.copyToChannel(ch as Float32Array<ArrayBuffer>, i));
   const src = ctx.createBufferSource();
   src.buffer = buf;
   build(ctx, src, ctx.destination);

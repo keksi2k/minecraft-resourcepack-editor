@@ -33,7 +33,7 @@ dir.file(
   'START.txt',
   `Minecraft Resource Pack Editor ${pkg.version}
 
-Requirement: Node.js 18.18 or newer (https://nodejs.org)
+Requirement: Node.js 26 or newer (https://nodejs.org)
 
 Windows:
   Double-click Start.bat (opens the browser automatically).

@@ -131,12 +131,12 @@ export function FontsScreen({ store }: { store: AssetStore }) {
               value={text}
               onChange={(e) => setText(e.target.value)}
               rows={4}
-              className="w-full rounded bg-neutral-800 p-2 font-mono text-sm outline-none focus:ring-1 focus:ring-emerald-500"
+              className="w-full rounded-sm bg-neutral-800 p-2 font-mono text-sm outline-hidden focus:ring-1 focus:ring-emerald-500"
             />
             <div className="flex flex-wrap items-center gap-3 text-xs">
               <label className="flex items-center gap-1">
                 {t('scenes.fonts.scale')}
-                <select value={scale} onChange={(e) => setScale(Number(e.target.value))} className="rounded bg-neutral-800 px-1 py-0.5">
+                <select value={scale} onChange={(e) => setScale(Number(e.target.value))} className="rounded-sm bg-neutral-800 px-1 py-0.5">
                   {[1, 2, 3, 4, 6].map((s) => (
                     <option key={s} value={s}>
                       ×{s}
@@ -149,13 +149,13 @@ export function FontsScreen({ store }: { store: AssetStore }) {
               </label>
               <span className="flex items-center gap-1">
                 {(Object.keys(BACKGROUNDS) as (keyof typeof BACKGROUNDS)[]).map((b) => (
-                  <button key={b} onClick={() => setBg(b)} className={`rounded px-2 py-0.5 ${bg === b ? 'bg-neutral-600' : 'bg-neutral-800 hover:bg-neutral-700'}`}>
+                  <button key={b} onClick={() => setBg(b)} className={`rounded-sm px-2 py-0.5 ${bg === b ? 'bg-neutral-600' : 'bg-neutral-800 hover:bg-neutral-700'}`}>
                     {t(`scenes.fonts.bg.${b}`)}
                   </button>
                 ))}
               </span>
             </div>
-            <div className="overflow-x-auto rounded p-2" style={{ background: bg === 'chat' ? '#6a8f4e' : BACKGROUNDS[bg] }}>
+            <div className="overflow-x-auto rounded-sm p-2" style={{ background: bg === 'chat' ? '#6a8f4e' : BACKGROUNDS[bg] }}>
               {font && (
                 <GuiCanvas
                   width={width}
@@ -204,7 +204,7 @@ export function FontsScreen({ store }: { store: AssetStore }) {
               </Btn>
               <label className="flex items-center gap-1">
                 {t('scenes.fonts.height')}
-                <select value={height} onChange={(e) => setHeight(Number(e.target.value))} className="rounded bg-neutral-800 px-1 py-0.5">
+                <select value={height} onChange={(e) => setHeight(Number(e.target.value))} className="rounded-sm bg-neutral-800 px-1 py-0.5">
                   {[7, 8, 9, 10, 12, 16].map((h) => (
                     <option key={h} value={h}>
                       {h}
@@ -218,7 +218,7 @@ export function FontsScreen({ store }: { store: AssetStore }) {
               {own.map((p) => {
                 const cp = p.chars[0]?.codePointAt(0) ?? 0;
                 return (
-                  <div key={`${p.file}|${cp}`} className="flex items-center gap-2 rounded bg-neutral-900 p-2">
+                  <div key={`${p.file}|${cp}`} className="flex items-center gap-2 rounded-sm bg-neutral-900 p-2">
                     <div className="min-w-0 flex-1">
                       <TextureRow store={store} id={textureId(p.file)} />
                       <div className="mt-1 flex items-center gap-2 font-mono text-[11px] text-neutral-400">

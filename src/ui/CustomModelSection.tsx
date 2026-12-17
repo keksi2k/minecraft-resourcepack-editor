@@ -108,7 +108,7 @@ export function CustomModelSection({ store, item }: { store: AssetStore; item: I
         {cmd.cases.map((c) => {
           const give = giveCommand(item.id, c.value);
           return (
-            <div key={c.value} className="flex flex-col gap-1 rounded bg-neutral-900 p-2">
+            <div key={c.value} className="flex flex-col gap-1 rounded-sm bg-neutral-900 p-2">
               <div className="flex items-center gap-2">
                 <span className="font-semibold">“{c.value}”</span>
                 <span className="min-w-0 flex-1 truncate font-mono text-[10px] text-neutral-500" title={c.model}>
@@ -119,7 +119,7 @@ export function CustomModelSection({ store, item }: { store: AssetStore; item: I
                 </Btn>
               </div>
               <div className="flex items-center gap-1">
-                <code className="min-w-0 flex-1 truncate rounded bg-neutral-950 px-1 py-0.5 text-[10px] text-emerald-300" title={give}>
+                <code className="min-w-0 flex-1 truncate rounded-sm bg-neutral-950 px-1 py-0.5 text-[10px] text-emerald-300" title={give}>
                   {give}
                 </code>
                 <Btn onClick={() => copy(give)}>{copied === give ? '✓' : t('scenes.fonts.copy')}</Btn>
@@ -129,7 +129,7 @@ export function CustomModelSection({ store, item }: { store: AssetStore; item: I
         })}
         <div className="flex flex-wrap items-center gap-1">
           {(modern ? (['cmd', 'name', 'replace'] as Mode[]) : (['replace'] as Mode[])).map((m) => (
-            <button key={m} onClick={() => setMode(m)} className={`rounded px-2 py-1 ${mode === m ? 'bg-neutral-600' : 'bg-neutral-800 hover:bg-neutral-700'}`}>
+            <button key={m} onClick={() => setMode(m)} className={`rounded-sm px-2 py-1 ${mode === m ? 'bg-neutral-600' : 'bg-neutral-800 hover:bg-neutral-700'}`}>
               {t(`models.modes.${m}`)}
             </button>
           ))}
@@ -141,7 +141,7 @@ export function CustomModelSection({ store, item }: { store: AssetStore; item: I
               value={value}
               onChange={(e) => setValue(e.target.value)}
               placeholder={t(mode === 'name' ? 'names.placeholder' : 'models.valuePlaceholder')}
-              className="min-w-0 flex-1 rounded bg-neutral-800 px-2 py-1 outline-none focus:ring-1 focus:ring-emerald-500"
+              className="min-w-0 flex-1 rounded-sm bg-neutral-800 px-2 py-1 outline-hidden focus:ring-1 focus:ring-emerald-500"
             />
           )}
           <Btn tone="primary" onClick={() => void run()} disabled={busy}>

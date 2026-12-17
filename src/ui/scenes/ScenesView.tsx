@@ -27,7 +27,7 @@ export function ScenesView() {
     <div className="flex h-full">
       <nav className="w-44 shrink-0 overflow-y-auto border-r border-neutral-800 p-2 text-sm">
         {SCENES.map((s) => (
-          <button key={s} onClick={() => setScene(s)} className={`block w-full rounded px-2 py-1 text-left ${scene === s ? 'bg-neutral-700' : 'hover:bg-neutral-800'}`}>
+          <button key={s} onClick={() => setScene(s)} className={`block w-full rounded-sm px-2 py-1 text-left ${scene === s ? 'bg-neutral-700' : 'hover:bg-neutral-800'}`}>
             {t(`scenes.nav.${s}`)}
           </button>
         ))}

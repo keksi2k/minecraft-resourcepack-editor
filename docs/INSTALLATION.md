@@ -35,7 +35,7 @@ The editor always runs in the browser. Node.js only serves the page and forwards
 
 | | Minimum | Note |
 | --- | --- | --- |
-| **Node.js** | 18.18 | Recommended: current LTS (20 or 22) |
+| **Node.js** | 26 | the current LTS version |
 | **Browser** | current Chrome, Edge, Firefox or Opera | WebGL must be enabled. Safari is untested and, depending on the version, doesn't play `.ogg` sounds. |
 | **Storage** | about 100 MB free browser storage | for the vanilla files per Minecraft version |
 | **Internet** | the first time you open a version | downloads the client.jar (~40 MB) from Mojang, cached afterwards |
@@ -52,7 +52,7 @@ First check whether Node.js is already installed. Open a terminal (Windows: *Pow
 node -v
 ```
 
-If it shows `v18.18.0` or higher, you're done and can skip this section.
+If it shows `v26.0.0` or higher, you're done and can skip this section.
 
 ### Windows
 
@@ -233,7 +233,7 @@ server {
 A `Dockerfile` in the extracted release folder:
 
 ```dockerfile
-FROM node:22-alpine
+FROM node:26-alpine
 WORKDIR /app
 COPY . .
 EXPOSE 8080
@@ -338,7 +338,7 @@ A newly added layer only shows up in the app once `src/entities/catalog.ts` assi
 Node.js isn't installed, or the terminal was open before installing it. Close and reopen the terminal, then check `node -v`.
 
 **`SyntaxError` or similar errors when starting `serve.mjs`**
-Node.js is too old. `node -v` must show at least `v18.18.0`.
+Node.js is too old. `node -v` must show at least `v26.0.0`.
 
 **The server starts but the page keeps loading forever**
 Editor 1.3.0 and older stall on Node.js 26 once the browser reuses a connection. Update to 1.4.0 or newer.

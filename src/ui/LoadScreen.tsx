@@ -63,7 +63,7 @@ export function LoadScreen() {
     return (
       <div className="flex h-screen flex-col items-center justify-center gap-4">
         <div className="text-lg">{status}</div>
-        <div className="h-2 w-96 overflow-hidden rounded bg-neutral-800">
+        <div className="h-2 w-96 overflow-hidden rounded-sm bg-neutral-800">
           <div
             className={`h-full bg-emerald-500 transition-all ${progress === undefined ? 'w-1/3 animate-pulse' : ''}`}
             style={progress !== undefined ? { width: `${Math.round(progress * 100)}%` } : undefined}
@@ -145,17 +145,17 @@ export function LoadScreen() {
             <span>{t('folder.openHint')}</span>
           </>
         ) : (
-          <span className="rounded border border-amber-800 bg-amber-950 px-2 py-1 text-amber-200">ⓘ {t('folder.unsupported')}</span>
+          <span className="rounded-sm border border-amber-800 bg-amber-950 px-2 py-1 text-amber-200">ⓘ {t('folder.unsupported')}</span>
         )}
       </div>
-      {packError && <div className="rounded bg-red-950 p-3 text-sm text-red-200">{packError}</div>}
+      {packError && <div className="rounded-sm bg-red-950 p-3 text-sm text-red-200">{packError}</div>}
 
       <div className="flex flex-wrap items-center gap-3">
         <span className="text-sm">{t('load.versionLabel')}</span>
         <select
           value={selected}
           onChange={(e) => setVersionId(e.target.value)}
-          className="rounded bg-neutral-800 px-2 py-1 text-sm"
+          className="rounded-sm bg-neutral-800 px-2 py-1 text-sm"
           disabled={!manifest}
         >
           {versions.map((v) => (
@@ -190,7 +190,7 @@ export function LoadScreen() {
           {t('load.newPack')}
         </Btn>
       </div>
-      {error && <div className="rounded bg-red-950 p-3 text-sm text-red-200">{error}</div>}
+      {error && <div className="rounded-sm bg-red-950 p-3 text-sm text-red-200">{error}</div>}
     </div>
   );
 }

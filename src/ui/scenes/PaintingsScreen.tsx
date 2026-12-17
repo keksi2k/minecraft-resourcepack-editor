@@ -71,12 +71,12 @@ export function PaintingsScreen({ store }: { store: AssetStore }) {
                   key={p.id}
                   onClick={() => setSelected(p.id)}
                   title={`${title(p)}${author(p) ? ` – ${author(p)}` : ''}\n${p.width}×${p.height}`}
-                  className={`flex flex-col items-center gap-1 rounded p-1 ${selected === p.id ? 'bg-black/40 ring-2 ring-emerald-500' : 'hover:bg-black/20'}`}
+                  className={`flex flex-col items-center gap-1 rounded-sm p-1 ${selected === p.id ? 'bg-black/40 ring-2 ring-emerald-500' : 'hover:bg-black/20'}`}
                 >
                   <div className="relative shadow-lg shadow-black/50 ring-1 ring-black/40" style={{ width: p.width * PX, height: p.height * PX }}>
                     <TextureThumb store={store} path={texturePath(p.texture)} className="h-full w-full [&_img]:h-full [&_img]:w-full [&_img]:object-fill" />
                     {(src === 'edited' || src === 'pack') && <span className={`absolute right-1 top-1 h-2 w-2 rounded-full ${src === 'edited' ? 'bg-amber-500' : 'bg-sky-500'}`} />}
-                    {misfit(p) && <span className="absolute left-1 top-1 rounded bg-red-800 px-1 text-[9px] text-white">{t('scenes.paintings.misfit')}</span>}
+                    {misfit(p) && <span className="absolute left-1 top-1 rounded-sm bg-red-800 px-1 text-[9px] text-white">{t('scenes.paintings.misfit')}</span>}
                   </div>
                   <span className="max-w-full truncate text-[10px] text-neutral-100" style={{ maxWidth: Math.max(80, p.width * PX) }}>
                     {title(p)}

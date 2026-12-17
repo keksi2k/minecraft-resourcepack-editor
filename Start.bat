@@ -27,7 +27,7 @@ goto :offer
 call :language
 for /f "delims=" %%v in ('node -v') do set "NODEVER=%%v"
 echo.
-call :say "Node.js %NODEVER% is too old, the editor needs 18.18 or newer." "Node.js %NODEVER% ist zu alt, der Editor braucht 18.18 oder neuer."
+call :say "Node.js %NODEVER% is too old, the editor needs 26 or newer." "Node.js %NODEVER% ist zu alt, der Editor braucht 26 oder neuer."
 
 :offer
 call :say "It can be installed now: the current LTS version, from winget or nodejs.org." "Es kann jetzt installiert werden: die aktuelle LTS-Version, ueber winget oder nodejs.org."
@@ -109,9 +109,9 @@ for %%d in ("%ProgramFiles%\nodejs" "%ProgramFiles(x86)%\nodejs" "%LocalAppData%
 )
 exit /b 1
 
-rem Succeeds when the found Node.js is 18.18 or newer ("call": node may be a .cmd shim from a version manager).
+rem Succeeds when the found Node.js is 26 or newer ("call": node may be a .cmd shim from a version manager).
 :checkversion
-call node -e "const [a,b]=process.versions.node.split('.').map(Number);process.exit(a>18||(a===18&&b>=18)?0:1)" >nul 2>nul
+call node -e "process.exit(parseInt(process.versions.node)>=26?0:1)" >nul 2>nul
 exit /b %errorlevel%
 
 rem Picks German or English for the messages below, from the Windows display language.

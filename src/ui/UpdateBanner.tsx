@@ -19,7 +19,7 @@ export function UpdateBanner() {
   return (
     <div className="flex flex-wrap items-center gap-3 bg-emerald-900 px-4 py-1.5 text-xs text-emerald-50">
       <span>⬆ {t('update.available', { version: update.version, current: APP_VERSION })}</span>
-      <a href={update.url} target="_blank" rel="noreferrer" className="rounded bg-emerald-700 px-2 py-0.5 font-medium hover:bg-emerald-600">
+      <a href={update.url} target="_blank" rel="noreferrer" className="rounded-sm bg-emerald-700 px-2 py-0.5 font-medium hover:bg-emerald-600">
         {t('update.download')}
       </a>
       <span className="text-emerald-200/80">{t('update.howTo')}</span>

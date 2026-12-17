@@ -144,7 +144,7 @@ export function SoundEditor({ path, bytes, onSave, onDone }: {
     const ac = audioCtx();
     void ac.resume();
     const buf = ac.createBuffer(clip.channels.length, Math.max(1, clipLength(clip)), clip.sampleRate);
-    clip.channels.forEach((ch, i) => buf.copyToChannel(ch, i));
+    clip.channels.forEach((ch, i) => buf.copyToChannel(ch as Float32Array<ArrayBuffer>, i));
     const src = ac.createBufferSource();
     src.buffer = buf;
     src.connect(ac.destination);
@@ -397,7 +397,7 @@ export function SoundEditor({ path, bytes, onSave, onDone }: {
     });
   useEffect(() => () => recording.current?.cancel(), []);
 
-  const keys = useRef<(e: KeyboardEvent) => void>();
+  const keys = useRef<((e: KeyboardEvent) => void) | undefined>(undefined);
   keys.current = (e: KeyboardEvent) => {
     if ((e.target as HTMLElement).tagName === 'INPUT' || (e.target as HTMLElement).tagName === 'SELECT') return;
     const k = e.key.toLowerCase();
@@ -452,7 +452,7 @@ export function SoundEditor({ path, bytes, onSave, onDone }: {
           <Btn onClick={() => step(redo, undo)} disabled={!redo.current.length}>{t('editor.redo')}</Btn>
           <label className="ml-2 flex items-center gap-1 text-xs text-neutral-400">
             {t('editor.sound.quality')}
-            <select value={quality} onChange={(e) => setQuality(Number(e.target.value))} className="rounded bg-neutral-800 px-1 py-0.5 text-xs text-neutral-100">
+            <select value={quality} onChange={(e) => setQuality(Number(e.target.value))} className="rounded-sm bg-neutral-800 px-1 py-0.5 text-xs text-neutral-100">
               {[2, 3, 4, 5, 6, 7, 8, 10].map((q) => (
                 <option key={q} value={q}>
                   q{q} (~{[0, 0, 96, 112, 128, 160, 192, 224, 256, 0, 500][q]} kbit/s)
@@ -466,7 +466,7 @@ export function SoundEditor({ path, bytes, onSave, onDone }: {
           </Btn>
         </div>
       </div>
-      {error && <div className="m-3 rounded bg-red-950 p-2 text-xs text-red-200">{t('editor.loadFailed', { error })}</div>}
+      {error && <div className="m-3 rounded-sm bg-red-950 p-2 text-xs text-red-200">{t('editor.loadFailed', { error })}</div>}
 
       <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-3">
         <div className="flex flex-wrap items-center gap-1">
@@ -485,7 +485,7 @@ export function SoundEditor({ path, bytes, onSave, onDone }: {
               <span className="flex items-center gap-2 text-xs text-red-300">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-red-500" />
                 {t('editor.sound.recording', { time: fmt(rec.seconds) })}
-                <span className="h-2 w-24 overflow-hidden rounded bg-neutral-800">
+                <span className="h-2 w-24 overflow-hidden rounded-sm bg-neutral-800">
                   <span className={`block h-full ${rec.level > 0.95 ? 'bg-red-500' : 'bg-emerald-500'}`} style={{ width: `${Math.min(100, rec.level * 100)}%` }} />
                 </span>
               </span>
@@ -509,7 +509,7 @@ export function SoundEditor({ path, bytes, onSave, onDone }: {
         <div ref={box} className="w-full">
           <canvas
             ref={canvas}
-            className="block w-full cursor-text touch-none rounded ring-1 ring-neutral-800"
+            className="block w-full cursor-text touch-none rounded-sm ring-1 ring-neutral-800"
             style={{ height: HEIGHT }}
             onPointerDown={(e) => {
               if (!clip) return;
@@ -541,7 +541,7 @@ export function SoundEditor({ path, bytes, onSave, onDone }: {
           />
         </div>
         {clip && clipLength(clip) === 0 && !rec && (
-          <div className="flex flex-wrap items-center gap-2 rounded bg-neutral-900 p-3 text-xs text-neutral-300 ring-1 ring-neutral-800">
+          <div className="flex flex-wrap items-center gap-2 rounded-sm bg-neutral-900 p-3 text-xs text-neutral-300 ring-1 ring-neutral-800">
             {t('editor.sound.empty')}
             <Btn tone="danger" onClick={() => void startRec()}>{t('editor.sound.record')}</Btn>
             <Btn onClick={() => void importAudio()}>{t('editor.sound.import')}</Btn>
@@ -673,7 +673,7 @@ export function SoundEditor({ path, bytes, onSave, onDone }: {
 
 function FxCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="flex flex-col gap-2 rounded bg-neutral-900 p-2 ring-1 ring-neutral-800">
+    <section className="flex flex-col gap-2 rounded-sm bg-neutral-900 p-2 ring-1 ring-neutral-800">
       <h4 className="text-[11px] font-semibold uppercase tracking-wide text-neutral-400">{title}</h4>
       {children}
     </section>

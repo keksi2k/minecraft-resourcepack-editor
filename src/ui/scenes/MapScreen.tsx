@@ -59,7 +59,7 @@ export function MapScreen({ store }: { store: AssetStore }) {
           <div className="p-3">
             <h2 className="text-base font-semibold">{t('scenes.map.title')}</h2>
             <p className="text-xs text-neutral-400">{t('scenes.map.hint')}</p>
-            <button onClick={() => setSeed(seed + 1)} className="mt-2 rounded bg-neutral-800 px-2 py-1 text-xs hover:bg-neutral-700">
+            <button onClick={() => setSeed(seed + 1)} className="mt-2 rounded-sm bg-neutral-800 px-2 py-1 text-xs hover:bg-neutral-700">
               {t('scenes.map.newLand')}
             </button>
           </div>
@@ -70,7 +70,7 @@ export function MapScreen({ store }: { store: AssetStore }) {
                   key={id}
                   onClick={() => setSelected(id)}
                   title={id.split('/').pop()}
-                  className={`rounded p-0.5 ${selected === id ? 'bg-neutral-600 ring-1 ring-emerald-500' : 'bg-neutral-800 hover:bg-neutral-700'}`}
+                  className={`rounded-sm p-0.5 ${selected === id ? 'bg-neutral-600 ring-1 ring-emerald-500' : 'bg-neutral-800 hover:bg-neutral-700'}`}
                 >
                   <TextureThumb store={store} path={texturePath(id)} className="h-8 w-8 [&_img]:[image-rendering:pixelated] [&_img]:h-full [&_img]:w-full" />
                 </button>

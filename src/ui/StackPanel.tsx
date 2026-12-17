@@ -116,12 +116,12 @@ export function StackPanel() {
             const overlays = l.self ? [] : extraFolders(l.files);
             const oldFormat = !l.self && l.meta?.format !== undefined && gameFormat !== undefined && l.meta.format !== gameFormat;
             return (
-              <li key={l.id} className={`flex items-center gap-2 rounded px-3 py-2 text-xs ${l.self ? 'bg-emerald-950 ring-1 ring-emerald-800' : 'bg-neutral-900'}`}>
+              <li key={l.id} className={`flex items-center gap-2 rounded-sm px-3 py-2 text-xs ${l.self ? 'bg-emerald-950 ring-1 ring-emerald-800' : 'bg-neutral-900'}`}>
                 <span className="w-5 text-right text-neutral-500">{i + 1}</span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <b className="truncate">{l.name}</b>
-                    {l.self && <span className="rounded bg-emerald-800 px-1.5 text-[10px]">{t('stack.thisPack')}</span>}
+                    {l.self && <span className="rounded-sm bg-emerald-800 px-1.5 text-[10px]">{t('stack.thisPack')}</span>}
                     {l.meta?.format !== undefined && <span className={oldFormat ? 'text-amber-300' : 'text-neutral-500'}>{t('stack.format', { format: l.meta.format })}</span>}
                   </div>
                   {l.meta?.description && <div className="truncate text-neutral-400">{l.meta.description}</div>}

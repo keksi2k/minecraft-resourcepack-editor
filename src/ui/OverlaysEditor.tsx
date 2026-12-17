@@ -80,7 +80,7 @@ export function OverlaysEditor() {
         const active = gameFormat !== undefined && gameFormat >= o.min && gameFormat <= o.max;
         const files = filesIn(o.directory);
         return (
-          <div key={i} className={`flex flex-col gap-2 rounded p-3 ring-1 ${active ? 'bg-emerald-950/40 ring-emerald-700' : 'bg-neutral-900 ring-neutral-800'}`}>
+          <div key={i} className={`flex flex-col gap-2 rounded-sm p-3 ring-1 ${active ? 'bg-emerald-950/40 ring-emerald-700' : 'bg-neutral-900 ring-neutral-800'}`}>
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <label className="flex items-center gap-1">
                 {t('overlays.folder')}
@@ -88,15 +88,15 @@ export function OverlaysEditor() {
                   defaultValue={o.directory}
                   key={o.directory}
                   onBlur={(e) => e.target.value !== o.directory && update(i, { directory: e.target.value.trim() })}
-                  className={`w-44 rounded bg-neutral-800 px-2 py-1 font-mono outline-none focus:ring-1 ${VALID_DIRECTORY.test(o.directory) ? 'focus:ring-emerald-500' : 'ring-1 ring-red-600'}`}
+                  className={`w-44 rounded-sm bg-neutral-800 px-2 py-1 font-mono outline-hidden focus:ring-1 ${VALID_DIRECTORY.test(o.directory) ? 'focus:ring-emerald-500' : 'ring-1 ring-red-600'}`}
                 />
               </label>
               <label className="flex items-center gap-1">
                 {t('overlays.formats')}
-                <input type="number" value={o.min} onChange={(e) => update(i, { min: Number(e.target.value) })} className="w-16 rounded bg-neutral-800 px-1 py-1" />–
-                <input type="number" value={o.max} onChange={(e) => update(i, { max: Number(e.target.value) })} className="w-16 rounded bg-neutral-800 px-1 py-1" />
+                <input type="number" value={o.min} onChange={(e) => update(i, { min: Number(e.target.value) })} className="w-16 rounded-sm bg-neutral-800 px-1 py-1" />–
+                <input type="number" value={o.max} onChange={(e) => update(i, { max: Number(e.target.value) })} className="w-16 rounded-sm bg-neutral-800 px-1 py-1" />
               </label>
-              {active && <span className="rounded bg-emerald-700 px-1.5 py-0.5 text-[10px]">{t('overlays.active')}</span>}
+              {active && <span className="rounded-sm bg-emerald-700 px-1.5 py-0.5 text-[10px]">{t('overlays.active')}</span>}
               <span className="ml-auto flex gap-1">
                 <Btn onClick={() => move(i, -1)} disabled={i === 0} title={t('overlays.up')}>
                   ↑
@@ -129,7 +129,7 @@ export function OverlaysEditor() {
                 value={copyTo[o.directory] ?? ''}
                 onChange={(e) => setCopyTo({ ...copyTo, [o.directory]: e.target.value })}
                 placeholder={t('overlays.copyPlaceholder')}
-                className="min-w-0 flex-1 rounded bg-neutral-800 px-2 py-1 font-mono outline-none focus:ring-1 focus:ring-emerald-500"
+                className="min-w-0 flex-1 rounded-sm bg-neutral-800 px-2 py-1 font-mono outline-hidden focus:ring-1 focus:ring-emerald-500"
               />
               <datalist id={`overlay-files-${i}`}>
                 {rootFiles.map((p) => (

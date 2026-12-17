@@ -1,3 +1,4 @@
+import { bytesBlob } from '../blob';
 import { useSyncExternalStore } from 'react';
 
 let audio: HTMLAudioElement | null = null;
@@ -22,7 +23,7 @@ export function stopSound() {
 /** Plays like Minecraft does: volume capped at 1, pitch 0.5–2 by changing the playback speed. */
 export async function playSound(bytes: Uint8Array, volume = 1, pitch = 1, id?: string): Promise<void> {
   stopSound();
-  currentUrl = URL.createObjectURL(new Blob([bytes], { type: 'audio/ogg' }));
+  currentUrl = URL.createObjectURL(bytesBlob(bytes, 'audio/ogg'));
   if (!audio) {
     audio = new Audio();
     audio.addEventListener('ended', () => setPlaying(null));

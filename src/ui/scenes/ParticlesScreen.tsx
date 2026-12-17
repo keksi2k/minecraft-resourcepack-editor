@@ -47,9 +47,9 @@ function ParticleCard({ store, particle, frame, selected, onSelect }: { store: A
     <button
       onClick={onSelect}
       title={particle.id}
-      className={`flex flex-col items-center gap-1 rounded p-1.5 ring-1 ${ring} ${selected ? 'bg-neutral-600' : 'bg-neutral-800 hover:bg-neutral-700'}`}
+      className={`flex flex-col items-center gap-1 rounded-sm p-1.5 ring-1 ${ring} ${selected ? 'bg-neutral-600' : 'bg-neutral-800 hover:bg-neutral-700'}`}
     >
-      <div className="relative h-16 w-16 rounded bg-neutral-950">
+      <div className="relative h-16 w-16 rounded-sm bg-neutral-950">
         {/* every sprite stays mounted; only the current one shows, so playback doesn't flicker */}
         {particle.textures.map((t, i) => (
           <div key={t + i} className="absolute inset-2" style={{ opacity: i === shown ? 1 : 0 }}>
@@ -85,7 +85,7 @@ export function ParticlesScreen({ store }: { store: AssetStore }) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t('scenes.particles.search')}
-              className="w-64 rounded bg-neutral-800 px-2 py-1 text-sm outline-none focus:ring-1 focus:ring-emerald-500"
+              className="w-64 rounded-sm bg-neutral-800 px-2 py-1 text-sm outline-hidden focus:ring-1 focus:ring-emerald-500"
             />
             <span className="ml-auto text-xs text-neutral-500">{t('items.shown', { count: visible.length })}</span>
           </div>

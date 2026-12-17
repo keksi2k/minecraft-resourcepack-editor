@@ -1,3 +1,4 @@
+import { bytesBlob } from '../blob';
 import { useEffect, useState, type ReactNode } from 'react';
 import { frameSize, parseLenientJson, pngSize, type AssetStore } from '../assets/AssetStore';
 import { useT } from '../i18n';
@@ -63,12 +64,12 @@ export function TextureMetaPanel({ store, path }: { store: AssetStore; path: str
   // textures drawn on their own rather than from an atlas can't be animated but read blur/clamp
   const standalone = !isAtlasTexture(store, path);
   return (
-    <div className="flex flex-col gap-3 rounded border border-neutral-800 p-2 text-xs">
+    <div className="flex flex-col gap-3 rounded-sm border border-neutral-800 p-2 text-xs">
       <div>
         <div className="font-semibold">{t('meta.title')}</div>
         <p className="text-[11px] text-neutral-500">{t('meta.intro')}</p>
       </div>
-      {broken && <div className="rounded bg-amber-950 p-2 text-amber-200">{t('meta.broken')}</div>}
+      {broken && <div className="rounded-sm bg-amber-950 p-2 text-amber-200">{t('meta.broken')}</div>}
       {size && (!standalone || meta.animation) && (
         <AnimationSection
           anim={meta.animation}
@@ -103,7 +104,7 @@ export function TextureMetaPanel({ store, path }: { store: AssetStore; path: str
 
 /** Adds a copy of the last frame to a vertical strip, or removes the last frame. */
 async function resizeStrip(png: Uint8Array, fh: number, delta: 1 | -1): Promise<Uint8Array> {
-  const bmp = await createImageBitmap(new Blob([png], { type: 'image/png' }));
+  const bmp = await createImageBitmap(bytesBlob(png, 'image/png'));
   const c = document.createElement('canvas');
   c.width = bmp.width;
   c.height = bmp.height + delta * fh;
@@ -184,7 +185,7 @@ function AnimationSection({ anim, size, onChange, onFrames, onImport, onGif }: {
   return (
     <Section title={t('meta.anim.title')}>
       <div className="text-neutral-400">{t('meta.anim.frames', { count, w: fw, h: fh })}</div>
-      {!fits && <div className="rounded bg-amber-950 p-2 text-amber-200">{t('meta.anim.badSize')}</div>}
+      {!fits && <div className="rounded-sm bg-amber-950 p-2 text-amber-200">{t('meta.anim.badSize')}</div>}
       <div className="flex flex-wrap gap-1">
         {strip && (
           <>
@@ -215,7 +216,7 @@ function AnimationSection({ anim, size, onChange, onFrames, onImport, onGif }: {
               <select
                 value={s.index}
                 onChange={(e) => setSteps(steps.map((x, j) => (j === i ? { ...x, index: Number(e.target.value) } : x)))}
-                className="rounded bg-neutral-800 px-1 py-0.5"
+                className="rounded-sm bg-neutral-800 px-1 py-0.5"
               >
                 {Array.from({ length: Math.max(count, s.index + 1) }, (_, k) => (
                   <option key={k} value={k}>
@@ -276,7 +277,7 @@ function GuiSection({ gui, size, onChange }: { gui: { scaling?: Scaling } | unde
           const base = { width: scaling.width ?? size[0], height: scaling.height ?? size[1] };
           set(type === 'tile' ? { type, ...base } : { type, ...base, border: scaling.border ?? Math.max(1, Math.floor(Math.min(...size) / 4)) });
         }}
-        className="rounded bg-neutral-800 px-1 py-1"
+        className="rounded-sm bg-neutral-800 px-1 py-1"
       >
         {(['stretch', 'tile', 'nine_slice'] as const).map((k) => (
           <option key={k} value={k}>
@@ -329,7 +330,7 @@ function VillagerSection({ hat, onChange }: { hat: string | undefined; onChange:
   return (
     <Section title={t('meta.villager.title')}>
       <p className="text-[11px] text-neutral-500">{t('meta.villager.hint')}</p>
-      <select value={hat ?? 'none'} onChange={(e) => onChange(e.target.value === 'none' ? undefined : e.target.value)} className="rounded bg-neutral-800 px-1 py-1">
+      <select value={hat ?? 'none'} onChange={(e) => onChange(e.target.value === 'none' ? undefined : e.target.value)} className="rounded-sm bg-neutral-800 px-1 py-1">
         {(['none', 'partial', 'full'] as const).map((k) => (
           <option key={k} value={k}>
             {t(`meta.villager.${k}`)}
@@ -382,7 +383,7 @@ function RawSection({ text, onApply }: { text: string; onApply: (o: Record<strin
         onChange={(e) => setDraft(e.target.value)}
         spellCheck={false}
         rows={8}
-        className="mt-2 w-full rounded bg-neutral-900 p-1 font-mono text-[11px] text-neutral-100"
+        className="mt-2 w-full rounded-sm bg-neutral-900 p-1 font-mono text-[11px] text-neutral-100"
       />
       {error && <div className="text-red-300">{t('meta.raw.invalid', { error })}</div>}
       <div className="mt-1">
@@ -441,7 +442,7 @@ export function NumberField({ value, onCommit, min, max, placeholder, title }: {
       onChange={(e) => setDraft(e.target.value)}
       onBlur={commit}
       onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()}
-      className="w-14 rounded bg-neutral-800 px-1 py-0.5 text-right"
+      className="w-14 rounded-sm bg-neutral-800 px-1 py-0.5 text-right"
     />
   );
 }

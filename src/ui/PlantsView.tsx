@@ -49,7 +49,7 @@ const Tile = memo(function Tile({ store, plant, selected, onSelect }: {
     <button
       onClick={() => onSelect(plant.id)}
       title={`${plant.name}\n${plant.id}`}
-      className={`relative flex flex-col items-center gap-1 rounded p-1.5 ring-1 ${ring} ${selected ? 'bg-neutral-600' : 'bg-neutral-800 hover:bg-neutral-700'}`}
+      className={`relative flex flex-col items-center gap-1 rounded-sm p-1.5 ring-1 ${ring} ${selected ? 'bg-neutral-600' : 'bg-neutral-800 hover:bg-neutral-700'}`}
     >
       <PlantThumb store={store} plant={plant} />
       <span className="w-full truncate text-center text-[10px] text-neutral-300">{plant.name}</span>
@@ -81,7 +81,7 @@ export function PlantsView() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t('plants.search')}
-            className="w-64 rounded bg-neutral-800 px-2 py-1 text-sm outline-none focus:ring-1 focus:ring-emerald-500"
+            className="w-64 rounded-sm bg-neutral-800 px-2 py-1 text-sm outline-hidden focus:ring-1 focus:ring-emerald-500"
           />
           <span className="ml-auto text-xs text-neutral-500">{t('items.shown', { count: visible.length })}</span>
         </div>
@@ -138,7 +138,7 @@ function PlantDetail({ store, plant }: { store: AssetStore; plant: PlantEntry })
   return (
     <div>
       <div className="flex items-start gap-3 p-3">
-        <PlantThumb store={store} plant={plant} className="checker h-16 w-16 shrink-0 rounded p-1" />
+        <PlantThumb store={store} plant={plant} className="checker h-16 w-16 shrink-0 rounded-sm p-1" />
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
             <h2 className="truncate text-lg font-semibold">{plant.name}</h2>
@@ -185,7 +185,7 @@ function PlantDetail({ store, plant }: { store: AssetStore; plant: PlantEntry })
               setPicked(plant.stages.indexOf(s));
             }}
             title={(s) => `${stageLabel(t, plant, s)}\n${s.textures.join('\n')}`}
-            thumb={(s) => <PlantThumb store={store} plant={plant} stage={s} className="checker aspect-square w-full rounded-sm" />}
+            thumb={(s) => <PlantThumb store={store} plant={plant} stage={s} className="checker aspect-square w-full rounded-xs" />}
           />
         </Section>
       )}
@@ -214,7 +214,7 @@ function PlantDetail({ store, plant }: { store: AssetStore; plant: PlantEntry })
         <div className="flex flex-col gap-3">
           <FileRow store={store} path={plant.defPath} label={t('plants.blockState')} />
           {stage.models.map(({ model }) => (
-            <div key={model.id} className="rounded bg-neutral-900 p-2">
+            <div key={model.id} className="rounded-sm bg-neutral-900 p-2">
               {model.chain.map((m) => (
                 <FileRow key={m} store={store} path={modelPath(m)} label={m} />
               ))}

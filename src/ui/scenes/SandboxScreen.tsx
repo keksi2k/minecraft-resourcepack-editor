@@ -310,7 +310,7 @@ export function SandboxScreen({ store }: { store: AssetStore }) {
             )}
             <OrbitControls makeDefault enableDamping target={[0, 0, 0]} />
           </Canvas>
-          <div className="pointer-events-none absolute bottom-2 left-2 rounded bg-black/50 px-2 py-1 text-[11px] text-neutral-200">{t('scenes.sandbox.controls')}</div>
+          <div className="pointer-events-none absolute bottom-2 left-2 rounded-sm bg-black/50 px-2 py-1 text-[11px] text-neutral-200">{t('scenes.sandbox.controls')}</div>
         </div>
       }
       aside={
@@ -319,10 +319,10 @@ export function SandboxScreen({ store }: { store: AssetStore }) {
             <h2 className="text-base font-semibold">{t('scenes.sandbox.title')}</h2>
             <p className="text-xs text-neutral-400">{t('scenes.sandbox.hint')}</p>
             <div className="mt-3 flex flex-wrap items-center gap-1">
-              <button onClick={() => setMode('place')} className={`rounded px-2 py-1 text-xs ${mode === 'place' ? 'bg-emerald-700' : 'bg-neutral-800 hover:bg-neutral-700'}`}>
+              <button onClick={() => setMode('place')} className={`rounded-sm px-2 py-1 text-xs ${mode === 'place' ? 'bg-emerald-700' : 'bg-neutral-800 hover:bg-neutral-700'}`}>
                 {t('scenes.sandbox.place')}
               </button>
-              <button onClick={() => setMode('remove')} className={`rounded px-2 py-1 text-xs ${mode === 'remove' ? 'bg-red-800' : 'bg-neutral-800 hover:bg-neutral-700'}`}>
+              <button onClick={() => setMode('remove')} className={`rounded-sm px-2 py-1 text-xs ${mode === 'remove' ? 'bg-red-800' : 'bg-neutral-800 hover:bg-neutral-700'}`}>
                 {t('scenes.sandbox.remove')}
               </button>
               <span className="mx-1 h-4 w-px bg-neutral-700" />
@@ -359,14 +359,14 @@ export function SandboxScreen({ store }: { store: AssetStore }) {
             </label>
             <div className="mt-1 flex flex-wrap gap-1">
               {LIGHT_PRESETS.map(([key, level]) => (
-                <button key={key} onClick={() => setLight(level)} className={`rounded px-2 py-0.5 text-[11px] ${light === level ? 'bg-emerald-700' : 'bg-neutral-800 hover:bg-neutral-700'}`}>
+                <button key={key} onClick={() => setLight(level)} className={`rounded-sm px-2 py-0.5 text-[11px] ${light === level ? 'bg-emerald-700' : 'bg-neutral-800 hover:bg-neutral-700'}`}>
                   {t(`scenes.sandbox.lightPreset.${key}`)}
                 </button>
               ))}
             </div>
             <label className="mt-3 flex items-center gap-2 text-xs">
               <span className="text-neutral-400">{t('scenes.sandbox.biome')}</span>
-              <select value={biome} onChange={(e) => setBiome(e.target.value)} className="min-w-0 flex-1 rounded bg-neutral-800 px-1 py-0.5">
+              <select value={biome} onChange={(e) => setBiome(e.target.value)} className="min-w-0 flex-1 rounded-sm bg-neutral-800 px-1 py-0.5">
                 {biomes.map((b) => (
                   <option key={b.id} value={b.id}>
                     {names[`biome.${b.id.replace(':', '.')}`] ?? b.id}
@@ -394,7 +394,7 @@ export function SandboxScreen({ store }: { store: AssetStore }) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t('scenes.sandbox.search')}
-              className="mb-2 w-full rounded bg-neutral-800 px-2 py-1 text-xs outline-none focus:ring-1 focus:ring-emerald-500"
+              className="mb-2 w-full rounded-sm bg-neutral-800 px-2 py-1 text-xs outline-hidden focus:ring-1 focus:ring-emerald-500"
             />
             <div className="grid max-h-72 grid-cols-7 gap-1 overflow-y-auto">
               {shown.map((b) => {
@@ -404,7 +404,7 @@ export function SandboxScreen({ store }: { store: AssetStore }) {
                     key={b}
                     title={nameOf(b)}
                     onClick={() => (setBlock(b), setMode('place'))}
-                    className={`flex aspect-square items-center justify-center rounded p-0.5 ${block === b ? 'bg-emerald-800 ring-1 ring-emerald-400' : 'bg-neutral-800 hover:bg-neutral-700'}`}
+                    className={`flex aspect-square items-center justify-center rounded-sm p-0.5 ${block === b ? 'bg-emerald-800 ring-1 ring-emerald-400' : 'bg-neutral-800 hover:bg-neutral-700'}`}
                   >
                     {item ? (
                       <ItemThumb store={store} item={item} className="h-full w-full" />
@@ -419,7 +419,7 @@ export function SandboxScreen({ store }: { store: AssetStore }) {
           <Section title={nameOf(block)}>
             {variantCount > 1 && <p className="mb-2 text-xs text-neutral-400">{t('scenes.sandbox.variants', { count: variantCount })}</p>}
             {blockRules.map((r) => (
-              <div key={r.file} className="mb-2 rounded bg-neutral-950 px-2 py-1 text-[11px]">
+              <div key={r.file} className="mb-2 rounded-sm bg-neutral-950 px-2 py-1 text-[11px]">
                 <span className="text-emerald-300">CTM {r.method}</span>
                 {!SHOWN_METHODS.has(r.method) && <span className="text-amber-300"> · {t('optifine.notShown')}</span>}
                 <div className="break-all font-mono text-neutral-500">{r.file.replace(/^assets\/[^/]+\//, '')}</div>

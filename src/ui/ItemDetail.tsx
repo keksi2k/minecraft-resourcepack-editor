@@ -83,7 +83,7 @@ export function ItemDetail({ store, item }: { store: AssetStore; item: ItemEntry
   return (
     <div>
       <div className="flex items-start gap-3 p-3">
-        <ItemThumb store={store} item={item} className="checker h-16 w-16 shrink-0 rounded p-1" />
+        <ItemThumb store={store} item={item} className="checker h-16 w-16 shrink-0 rounded-sm p-1" />
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
             <h2 className="truncate text-lg font-semibold">{item.name}</h2>
@@ -106,7 +106,7 @@ export function ItemDetail({ store, item }: { store: AssetStore; item: ItemEntry
             <button
               key={id}
               onClick={() => setContext(id)}
-              className={`rounded px-2 py-0.5 text-[11px] ${context === id ? 'bg-emerald-700' : 'bg-neutral-800 hover:bg-neutral-700'}`}
+              className={`rounded-sm px-2 py-0.5 text-[11px] ${context === id ? 'bg-emerald-700' : 'bg-neutral-800 hover:bg-neutral-700'}`}
             >
               {t(`items.contexts.${id}`)}
             </button>
@@ -115,7 +115,7 @@ export function ItemDetail({ store, item }: { store: AssetStore; item: ItemEntry
             <button
               onClick={() => setNight(!night)}
               title={t('optifine.itemNightTitle')}
-              className={`rounded px-2 py-0.5 text-[11px] ${night ? 'bg-indigo-700' : 'bg-neutral-800 hover:bg-neutral-700'}`}
+              className={`rounded-sm px-2 py-0.5 text-[11px] ${night ? 'bg-indigo-700' : 'bg-neutral-800 hover:bg-neutral-700'}`}
             >
               🌙 {t('optifine.night')}
             </button>
@@ -124,7 +124,7 @@ export function ItemDetail({ store, item }: { store: AssetStore; item: ItemEntry
             onClick={() => setGlint(!glint)}
             title={t('items.glintTitle')}
             aria-pressed={glint}
-            className={`rounded px-2 py-0.5 text-[11px] ${glint ? 'bg-fuchsia-800' : 'bg-neutral-800 hover:bg-neutral-700'}`}
+            className={`rounded-sm px-2 py-0.5 text-[11px] ${glint ? 'bg-fuchsia-800' : 'bg-neutral-800 hover:bg-neutral-700'}`}
           >
             ✨ {t('items.glint')}
           </button>
@@ -149,7 +149,7 @@ export function ItemDetail({ store, item }: { store: AssetStore; item: ItemEntry
               setState(s.state);
             }}
             title={(s, i) => `${i + 1}: ${s.item.textures.join('\n')}`}
-            thumb={(s) => <ItemThumb store={store} item={s.item} className="checker aspect-square w-full rounded-sm" />}
+            thumb={(s) => <ItemThumb store={store} item={s.item} className="checker aspect-square w-full rounded-xs" />}
           />
         </Section>
       )}
@@ -202,7 +202,7 @@ export function ItemDetail({ store, item }: { store: AssetStore; item: ItemEntry
           <FileRow store={store} path={item.defPath} label={t('items.itemDefinition')} />
           {store.has(blockStatePathOf(item.id)) && <FileRow store={store} path={blockStatePathOf(item.id)} label={t('items.blockstate')} />}
           {shown.models.map(({ ref, model }, i) => (
-            <div key={i} className="rounded bg-neutral-900 p-2">
+            <div key={i} className="rounded-sm bg-neutral-900 p-2">
               <div className="mb-1 text-xs">
                 {ref.special && specialLayers(ref.special) ? t('items.kind.special') : t(`items.kind.${model.kind}`)}
                 {ref.special && <span className="text-neutral-400"> ({ref.special.type})</span>}
@@ -245,7 +245,7 @@ export function TextureRow({ store, id }: { store: AssetStore; id: string }) {
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex items-center gap-2">
-        <TextureThumb store={store} path={path} className="checker h-10 w-10 shrink-0 rounded" />
+        <TextureThumb store={store} path={path} className="checker h-10 w-10 shrink-0 rounded-sm" />
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
             <span className="truncate font-mono text-xs" title={path}>{textureLabel(id)}</span>
@@ -263,7 +263,7 @@ export function TextureRow({ store, id }: { store: AssetStore; id: string }) {
       {generated &&
         ([generated.template, generated.palette, generated.key] as const).map((file) => (
           <div key={file} className="ml-6 flex items-center gap-2">
-            <TextureThumb store={store} path={file} className="checker h-8 w-8 shrink-0 rounded" />
+            <TextureThumb store={store} path={file} className="checker h-8 w-8 shrink-0 rounded-sm" />
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5">
                 <span className="truncate font-mono text-[11px]">{name(file)}</span>
@@ -303,7 +303,7 @@ export function StageStrip<S extends { key: string }>({ stages, info, current, p
             key={s.key}
             onClick={() => onPick(s)}
             title={title(s, i)}
-            className={`relative rounded p-0.5 ring-1 ${i === current ? 'bg-neutral-600 ring-emerald-500' : 'bg-neutral-800 ring-transparent hover:bg-neutral-700'}`}
+            className={`relative rounded-sm p-0.5 ring-1 ${i === current ? 'bg-neutral-600 ring-emerald-500' : 'bg-neutral-800 ring-transparent hover:bg-neutral-700'}`}
           >
             {thumb(s)}
             <span className="absolute bottom-0 right-0.5 font-mono text-[9px] text-neutral-400">{i + 1}</span>
@@ -360,7 +360,7 @@ function StateEditor({ switches, value, onChange }: { switches: StateSwitch[]; v
                 <span className="w-14 shrink-0 text-right font-mono">{optionLabel(t, s, current)}</span>
               </>
             ) : (
-              <select value={current} onChange={(e) => set(e.target.value)} className="min-w-0 max-w-56 rounded bg-neutral-800 px-1 py-0.5">
+              <select value={current} onChange={(e) => set(e.target.value)} className="min-w-0 max-w-56 rounded-sm bg-neutral-800 px-1 py-0.5">
                 {s.options.map((o) => (
                   <option key={o.value} value={o.value}>
                     {s.kind === 'condition' ? t(o.value === 'true' ? 'items.stateOn' : 'items.stateOff') : optionLabel(t, s, o.value)}
@@ -387,8 +387,8 @@ function ColorSelect({ value, onChange, none }: { value: string | undefined; onC
   const names = useApp((s) => s.names);
   return (
     <span className="flex items-center gap-1">
-      <span className="inline-block h-3 w-3 rounded-sm ring-1 ring-neutral-600" style={{ background: value ? hex(DYE[value]) : 'transparent' }} />
-      <select value={value ?? ''} onChange={(e) => onChange(e.target.value || undefined)} className="rounded bg-neutral-800 px-1 py-0.5 text-xs">
+      <span className="inline-block h-3 w-3 rounded-xs ring-1 ring-neutral-600" style={{ background: value ? hex(DYE[value]) : 'transparent' }} />
+      <select value={value ?? ''} onChange={(e) => onChange(e.target.value || undefined)} className="rounded-sm bg-neutral-800 px-1 py-0.5 text-xs">
         {none && <option value="">{none}</option>}
         {COLORS.map((c) => (
           <option key={c} value={c}>
@@ -418,7 +418,7 @@ function PatternEditor({ store, kind, value, onChange }: {
     [next[i], next[i + d]] = [next[i + d], next[i]];
     setLayers(next);
   };
-  const small = 'rounded bg-neutral-800 px-1.5 hover:bg-neutral-700 disabled:opacity-30';
+  const small = 'rounded-sm bg-neutral-800 px-1.5 hover:bg-neutral-700 disabled:opacity-30';
 
   return (
     <div className="flex flex-col gap-2 text-xs">
@@ -432,7 +432,7 @@ function PatternEditor({ store, kind, value, onChange }: {
       {layers.map((l, i) => (
         <div key={i} className="flex flex-wrap items-center gap-1.5" title={names[`block.minecraft.banner.${l.pattern}.${l.color}`]}>
           <span className="w-4 text-right text-neutral-500">{i + 1}</span>
-          <select value={l.pattern} onChange={(e) => update(i, { pattern: e.target.value })} className="max-w-40 rounded bg-neutral-800 px-1 py-0.5">
+          <select value={l.pattern} onChange={(e) => update(i, { pattern: e.target.value })} className="max-w-40 rounded-sm bg-neutral-800 px-1 py-0.5">
             {all.map((p) => (
               <option key={p} value={p}>
                 {p.replace(/_/g, ' ')}
@@ -478,7 +478,7 @@ function SherdEditor({ store, value, onChange }: { store: AssetStore; value: Spe
           <select
             value={value.sherds?.[side] ?? ''}
             onChange={(e) => onChange({ ...value, sherds: { ...value.sherds, [side]: e.target.value || undefined } })}
-            className="max-w-56 rounded bg-neutral-800 px-1 py-0.5"
+            className="max-w-56 rounded-sm bg-neutral-800 px-1 py-0.5"
           >
             <option value="">{t('items.plainSide')}</option>
             {all.map((p) => (

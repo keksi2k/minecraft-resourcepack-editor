@@ -1,3 +1,4 @@
+import { bytesBlob } from '../blob';
 import { useEffect, useMemo, useState } from 'react';
 import { useT } from '../i18n';
 import { comparePacks, type DiffEntry, type DiffKind, type DiffStatus } from '../pack/compare';
@@ -14,12 +15,12 @@ function BytesImage({ bytes, className }: { bytes?: Uint8Array; className: strin
   const [url, setUrl] = useState<string>();
   useEffect(() => {
     if (!inView || !bytes) return setUrl(undefined);
-    const u = URL.createObjectURL(new Blob([bytes], { type: 'image/png' }));
+    const u = URL.createObjectURL(bytesBlob(bytes, 'image/png'));
     setUrl(u);
     return () => URL.revokeObjectURL(u);
   }, [inView, bytes]);
   return (
-    <div ref={ref} className={`checker flex items-center justify-center overflow-hidden rounded ${className}`}>
+    <div ref={ref} className={`checker flex items-center justify-center overflow-hidden rounded-sm ${className}`}>
       {url && <img src={url} alt="" className="pixelated h-full w-full object-contain" draggable={false} />}
     </div>
   );
@@ -32,12 +33,12 @@ function PlayButton({ bytes }: { bytes?: Uint8Array }) {
     <button
       title={t('compare.play')}
       onClick={() => {
-        const url = URL.createObjectURL(new Blob([bytes], { type: 'audio/ogg' }));
+        const url = URL.createObjectURL(bytesBlob(bytes, 'audio/ogg'));
         const audio = new Audio(url);
         audio.onended = () => URL.revokeObjectURL(url);
         void audio.play().catch(() => URL.revokeObjectURL(url));
       }}
-      className="w-6 rounded bg-neutral-800 text-xs hover:bg-neutral-700"
+      className="w-6 rounded-sm bg-neutral-800 text-xs hover:bg-neutral-700"
     >
       ▶
     </button>
@@ -144,7 +145,7 @@ export function ComparePanel() {
                 {t(`compare.kinds.${k}`)} ({diff.filter((d) => d.kind === k).length})
               </label>
             ))}
-            <select value={status} onChange={(e) => setStatus(e.target.value as DiffStatus | 'all')} className="rounded bg-neutral-800 px-1 py-0.5">
+            <select value={status} onChange={(e) => setStatus(e.target.value as DiffStatus | 'all')} className="rounded-sm bg-neutral-800 px-1 py-0.5">
               <option value="all">{t('compare.status.all')}</option>
               <option value="new">{t('compare.status.new')}</option>
               <option value="changed">{t('compare.status.changed')}</option>
@@ -153,7 +154,7 @@ export function ComparePanel() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t('compare.search')}
-              className="w-56 rounded bg-neutral-800 px-2 py-1 outline-none focus:ring-1 focus:ring-emerald-500"
+              className="w-56 rounded-sm bg-neutral-800 px-2 py-1 outline-hidden focus:ring-1 focus:ring-emerald-500"
             />
             <span className="ml-auto flex gap-1">
               <Btn onClick={() => take([...picked])} disabled={!picked.size} tone="primary">
@@ -169,7 +170,7 @@ export function ComparePanel() {
             {groups.map(([folder, entries]) => {
               const isOpen = open.has(folder);
               return (
-                <div key={folder} className="rounded bg-neutral-900">
+                <div key={folder} className="rounded-sm bg-neutral-900">
                   <div className="flex items-center gap-2 px-3 py-1.5 text-xs">
                     <input
                       type="checkbox"
@@ -211,7 +212,7 @@ export function ComparePanel() {
                             <span className="min-w-0 flex-1 truncate font-mono" title={d.path}>
                               {d.path.slice(d.path.lastIndexOf('/') + 1)}
                             </span>
-                            <span className={`rounded px-1.5 py-0.5 text-[10px] ${d.status === 'new' ? 'bg-emerald-900 text-emerald-200' : 'bg-sky-900 text-sky-200'}`}>
+                            <span className={`rounded-sm px-1.5 py-0.5 text-[10px] ${d.status === 'new' ? 'bg-emerald-900 text-emerald-200' : 'bg-sky-900 text-sky-200'}`}>
                               {t(`compare.status.${d.status}`)}
                             </span>
                             {mine && <SourceBadge source={store.source(d.path)} />}

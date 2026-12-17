@@ -47,7 +47,7 @@ export function UVOverlay({ store, path, modelKey, pick }: { store: AssetStore; 
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="checker relative w-full rounded" style={{ aspectRatio: `${w} / ${h}` }}>
+      <div className="checker relative w-full rounded-sm" style={{ aspectRatio: `${w} / ${h}` }}>
         <TextureThumb store={store} path={path} className="absolute inset-0 h-full w-full [&_img]:h-full [&_img]:w-full" />
         <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
           {data.rects.map((r, i) => {
@@ -80,9 +80,9 @@ export function UVOverlay({ store, path, modelKey, pick }: { store: AssetStore; 
             key={p}
             onPointerEnter={() => setHover(p)}
             onPointerLeave={() => setHover(undefined)}
-            className={`cursor-default rounded px-1.5 py-0.5 text-[10px] ${hover === p ? 'bg-neutral-600' : 'bg-neutral-800'}`}
+            className={`cursor-default rounded-sm px-1.5 py-0.5 text-[10px] ${hover === p ? 'bg-neutral-600' : 'bg-neutral-800'}`}
           >
-            <span className="mr-1 inline-block h-2 w-2 rounded-sm" style={{ background: color(p) }} />
+            <span className="mr-1 inline-block h-2 w-2 rounded-xs" style={{ background: color(p) }} />
             {p.replace(/_/g, ' ')}
           </span>
         ))}

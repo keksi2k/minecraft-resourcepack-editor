@@ -89,7 +89,7 @@ export function ReplaceColorPanel({ path, current, onHere }: { path: string; cur
   const pickRow = (label: string, value: RGBA | undefined, set: (c: RGBA) => void) => (
     <div className="flex items-center gap-1">
       <span className="w-10 text-neutral-400">{label}</span>
-      {value ? <ColorChip color={value} className="h-6 w-6" /> : <span className="h-6 w-6 rounded-sm border border-dashed border-neutral-600" />}
+      {value ? <ColorChip color={value} className="h-6 w-6" /> : <span className="h-6 w-6 rounded-xs border border-dashed border-neutral-600" />}
       <Btn onClick={() => set(current)} title={t('editor.texture.useCurrentTitle')}>
         {t('editor.texture.useCurrent')}
       </Btn>
@@ -115,7 +115,7 @@ export function ReplaceColorPanel({ path, current, onHere }: { path: string; cur
         <input type="range" min={0} max={64} value={tolerance} onChange={(e) => setTolerance(Number(e.target.value))} className="min-w-0 flex-1" />
         <span className="w-6 text-right">{tolerance}</span>
       </label>
-      <select value={scope} onChange={(e) => setScope(e.target.value as Scope)} aria-label={t('editor.texture.replaceScope')} className="rounded bg-neutral-800 px-1 py-1">
+      <select value={scope} onChange={(e) => setScope(e.target.value as Scope)} aria-label={t('editor.texture.replaceScope')} className="rounded-sm bg-neutral-800 px-1 py-1">
         <option value="here">{t('editor.texture.scopeHere')}</option>
         <option value="folder">{t('editor.texture.scopeFolder')}</option>
         <option value="pack">{t('editor.texture.scopePack')}</option>

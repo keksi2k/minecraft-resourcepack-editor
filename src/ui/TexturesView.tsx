@@ -1,3 +1,4 @@
+import { bytesBlob } from '../blob';
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import type { AssetStore } from '../assets/AssetStore';
 import { mobsForTexture } from '../entities/catalog';
@@ -83,7 +84,7 @@ function StaticThumb({ store, path, className }: { store: AssetStore; path: stri
   const bytes = inView ? store.get(path) : undefined;
   useEffect(() => {
     if (!bytes) return setUrl(undefined);
-    const u = URL.createObjectURL(new Blob([bytes], { type: 'image/png' }));
+    const u = URL.createObjectURL(bytesBlob(bytes, 'image/png'));
     setUrl(u);
     return () => URL.revokeObjectURL(u);
   }, [bytes]);
@@ -165,7 +166,7 @@ export function TexturesView() {
           <button
             key={f}
             onClick={() => setFolder(f)}
-            className={`flex w-full justify-between rounded px-2 py-1 text-left ${folder === f ? 'bg-neutral-700' : 'hover:bg-neutral-800'}`}
+            className={`flex w-full justify-between rounded-sm px-2 py-1 text-left ${folder === f ? 'bg-neutral-700' : 'hover:bg-neutral-800'}`}
           >
             <span className="truncate">{f === '*' ? t('textures.all') : f}</span>
             <span className="text-xs text-neutral-500">{n}</span>
@@ -178,7 +179,7 @@ export function TexturesView() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t('textures.search')}
-            className="w-56 rounded bg-neutral-800 px-2 py-1 text-sm outline-none focus:ring-1 focus:ring-emerald-500"
+            className="w-56 rounded-sm bg-neutral-800 px-2 py-1 text-sm outline-hidden focus:ring-1 focus:ring-emerald-500"
           />
           <label className="flex items-center gap-1 whitespace-nowrap text-xs">
             <input type="checkbox" checked={onlyPack} onChange={(e) => setOnlyPack(e.target.checked)} />
@@ -220,7 +221,7 @@ export function TexturesView() {
             })}
           </div>
           {visible.length > limit && (
-            <button onClick={() => setLimit(limit + PAGE)} className="mt-3 w-full rounded bg-neutral-800 py-2 text-sm hover:bg-neutral-700">
+            <button onClick={() => setLimit(limit + PAGE)} className="mt-3 w-full rounded-sm bg-neutral-800 py-2 text-sm hover:bg-neutral-700">
               {t('textures.showMore', { count: Math.min(PAGE, visible.length - limit) })}
             </button>
           )}
@@ -246,7 +247,7 @@ function TextureDetail({ store, path, names, onClose }: { store: AssetStore; pat
   const bytes = store.get(path);
   useEffect(() => {
     if (!bytes) return;
-    void createImageBitmap(new Blob([bytes])).then((b) => {
+    void createImageBitmap(bytesBlob(bytes)).then((b) => {
       setSize(`${b.width}×${b.height}`);
       b.close();
     });
@@ -270,7 +271,7 @@ function TextureDetail({ store, path, names, onClose }: { store: AssetStore; pat
           <EntityUVTemplate store={store} model={users[0].layer.model} texture={users[0].layer.texture} />
         </>
       ) : (
-        <TextureThumb store={store} path={path} className="checker h-64 w-full rounded" />
+        <TextureThumb store={store} path={path} className="checker h-64 w-full rounded-sm" />
       )}
       {users.length > 0 && (
         <div className="flex flex-wrap items-center gap-1 text-xs">

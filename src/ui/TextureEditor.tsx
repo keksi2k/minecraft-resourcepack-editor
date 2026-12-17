@@ -1,3 +1,4 @@
+import { bytesBlob } from '../blob';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useT } from '../i18n';
 import { drawAnimationFrame, parseAnimation, subscribeTicks } from '../render/animation';
@@ -73,7 +74,7 @@ function toCanvas(p: Pixels, into?: HTMLCanvasElement): HTMLCanvasElement {
   const c = into ?? document.createElement('canvas');
   if (c.width !== p.width) c.width = p.width;
   if (c.height !== p.height) c.height = p.height;
-  c.getContext('2d')!.putImageData(new ImageData(p.data, p.width, p.height), 0, 0);
+  c.getContext('2d')!.putImageData(new ImageData(p.data as Uint8ClampedArray<ArrayBuffer>, p.width, p.height), 0, 0);
   return c;
 }
 
@@ -127,13 +128,13 @@ export function TextureEditor({ path, bytes, onDone }: { path: string; bytes: Ui
   const dirty = useRef(false);
   const stroke = useRef<{ last: [number, number]; erase: boolean; clip?: Rect } | null>(null);
   const drag = useRef<Drag | null>(null);
-  const lastPoint = useRef<[number, number]>();
+  const lastPoint = useRef<[number, number] | undefined>(undefined);
   const nextId = useRef(2);
   const view = useRef<HTMLCanvasElement>(null);
   const preview = useRef<HTMLCanvasElement>(null);
-  const src = useRef<HTMLCanvasElement>();
+  const src = useRef<HTMLCanvasElement | undefined>(undefined);
   const area = useRef<HTMLDivElement>(null);
-  const live = useRef<Awaited<ReturnType<typeof previewTexture>>>();
+  const live = useRef<Awaited<ReturnType<typeof previewTexture>> | undefined>(undefined);
   const liveFrame = useRef(0);
   const metaAnim = store?.json<any>(`${path}.mcmeta`)?.animation;
 
@@ -657,7 +658,7 @@ export function TextureEditor({ path, bytes, onDone }: { path: string; bytes: Ui
     setHasClip(true);
     // other programs get it too, where the browser allows that
     void encodePng(clipboard)
-      .then((png) => navigator.clipboard?.write?.([new ClipboardItem({ 'image/png': new Blob([png], { type: 'image/png' }) })]))
+      .then((png) => navigator.clipboard?.write?.([new ClipboardItem({ 'image/png': bytesBlob(png, 'image/png') })]))
       .catch(() => undefined);
   };
   const deleteSel = () => sel && edit((p) => clearRect(p, sel));
@@ -708,7 +709,7 @@ export function TextureEditor({ path, bytes, onDone }: { path: string; bytes: Ui
   };
 
   // keyboard shortcuts
-  const keys = useRef<(e: KeyboardEvent) => void>();
+  const keys = useRef<((e: KeyboardEvent) => void) | undefined>(undefined);
   keys.current = (e: KeyboardEvent) => {
     const target = e.target as HTMLElement;
     if (target.tagName === 'INPUT' || target.tagName === 'SELECT' || target.tagName === 'TEXTAREA') return;
@@ -755,7 +756,7 @@ export function TextureEditor({ path, bytes, onDone }: { path: string; bytes: Ui
     if (found && !mod) setTool(found[0]);
   };
   // pasting: an image from another program, else what was copied here
-  const onPaste = useRef<(e: ClipboardEvent) => void>();
+  const onPaste = useRef<((e: ClipboardEvent) => void) | undefined>(undefined);
   onPaste.current = (e: ClipboardEvent) => {
     const target = e.target as HTMLElement;
     if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA') return;
@@ -817,7 +818,7 @@ export function TextureEditor({ path, bytes, onDone }: { path: string; bytes: Ui
         {sel && <span className="text-neutral-400">{t('editor.texture.selectionSize', { w: sel.w, h: sel.h })}</span>}
         {animated && sheetView && <span className="ml-auto text-[11px] text-neutral-500">{t('editor.texture.framesHint')}</span>}
       </div>
-      {error && <div className="m-3 rounded bg-red-950 p-2 text-xs text-red-200">{t('editor.loadFailed', { error })}</div>}
+      {error && <div className="m-3 rounded-sm bg-red-950 p-2 text-xs text-red-200">{t('editor.loadFailed', { error })}</div>}
       <div className="flex min-h-0 flex-1">
         <aside className="flex w-64 shrink-0 flex-col gap-3 overflow-y-auto border-r border-neutral-800 p-3 text-xs">
           <div className="grid grid-cols-4 gap-1">
@@ -828,7 +829,7 @@ export function TextureEditor({ path, bytes, onDone }: { path: string; bytes: Ui
                 title={`${t(`editor.texture.${id}`)} (${key.toUpperCase()})`}
                 aria-label={t(`editor.texture.${id}`)}
                 aria-pressed={tool === id}
-                className={`rounded py-1.5 text-base ${tool === id ? 'bg-emerald-700' : 'bg-neutral-800 hover:bg-neutral-700'}`}
+                className={`rounded-sm py-1.5 text-base ${tool === id ? 'bg-emerald-700' : 'bg-neutral-800 hover:bg-neutral-700'}`}
               >
                 {icon}
               </button>
@@ -876,7 +877,7 @@ export function TextureEditor({ path, bytes, onDone }: { path: string; bytes: Ui
             </div>
           )}
           <div className="flex items-center gap-2">
-            <div className="checker h-9 w-9 shrink-0 overflow-hidden rounded ring-1 ring-neutral-600">
+            <div className="checker h-9 w-9 shrink-0 overflow-hidden rounded-sm ring-1 ring-neutral-600">
               <div className="h-full w-full" style={{ background: css(color) }} />
             </div>
             <input type="color" value={toHex(color)} onChange={(e) => setColor(fromHex(e.target.value, color[3]))} className="h-9 w-12 cursor-pointer bg-transparent" />
@@ -978,7 +979,7 @@ export function TextureEditor({ path, bytes, onDone }: { path: string; bytes: Ui
             <canvas
               ref={preview}
               title={t('editor.texture.preview')}
-              className="checker pixelated pointer-events-none absolute bottom-3 right-3 rounded shadow-lg ring-1 ring-neutral-700"
+              className="checker pixelated pointer-events-none absolute bottom-3 right-3 rounded-sm shadow-lg ring-1 ring-neutral-700"
             />
           </div>
           {img && animated && (
@@ -1027,7 +1028,7 @@ function FrameThumb({ img, fh, index, rev, active, onClick }: { img: Pixels; fh:
   return (
     <button
       onClick={onClick}
-      className={`relative shrink-0 rounded p-0.5 ring-1 ${active ? 'bg-neutral-600 ring-emerald-500' : 'bg-neutral-800 ring-transparent hover:bg-neutral-700'}`}
+      className={`relative shrink-0 rounded-sm p-0.5 ring-1 ${active ? 'bg-neutral-600 ring-emerald-500' : 'bg-neutral-800 ring-transparent hover:bg-neutral-700'}`}
     >
       <canvas ref={ref} className="checker pixelated block" style={{ width: img.width * scale, height: fh * scale }} />
       <span className="absolute bottom-0 right-0.5 font-mono text-[9px] text-neutral-300">{index + 1}</span>

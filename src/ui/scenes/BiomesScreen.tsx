@@ -85,7 +85,7 @@ function ColormapView({
     <div className="flex flex-col items-center gap-1">
       <div className="text-xs font-semibold">{label}</div>
       <div
-        className="checker relative h-48 w-48 rounded"
+        className="checker relative h-48 w-48 rounded-sm"
         onPointerMove={(e) => {
           if (!map) return;
           const r = e.currentTarget.getBoundingClientRect();
@@ -119,7 +119,7 @@ function ColormapView({
       <div className="h-4 font-mono text-[10px] text-neutral-400">
         {at && (
           <span className="flex items-center gap-1">
-            <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: hex(at.color) }} />
+            <span className="inline-block h-2.5 w-2.5 rounded-xs" style={{ background: hex(at.color) }} />
             {at.x},{at.y} {hex(at.color)}
           </span>
         )}
@@ -149,7 +149,7 @@ function BiomeCard({
     <div
       onPointerEnter={() => onHover(biome.id)}
       onPointerLeave={() => onHover(undefined)}
-      className={`flex flex-col gap-1.5 rounded p-2 ring-1 ${hovered ? 'bg-neutral-700 ring-emerald-500' : 'bg-neutral-800 ring-transparent'}`}
+      className={`flex flex-col gap-1.5 rounded-sm p-2 ring-1 ${hovered ? 'bg-neutral-700 ring-emerald-500' : 'bg-neutral-800 ring-transparent'}`}
     >
       <div className="truncate text-xs font-semibold" title={biome.id}>
         {name}
@@ -164,7 +164,7 @@ function BiomeCard({
             {urls[i] ? (
               <img src={urls[i]} alt="" className="pixelated h-10 w-10" draggable={false} />
             ) : (
-              <div className="h-10 w-10 rounded" style={{ background: hex(colors[tile.key]) }} />
+              <div className="h-10 w-10 rounded-sm" style={{ background: hex(colors[tile.key]) }} />
             )}
             <span className={`text-[9px] ${tile.key !== 'water' && colors.fixed[tile.key] ? 'text-amber-400' : 'text-neutral-500'}`}>{t(`scenes.biomes.tiles.${tile.key}`)}</span>
           </div>

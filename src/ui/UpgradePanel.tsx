@@ -51,7 +51,7 @@ export function UpgradePanel({ onClose }: { onClose: () => void }) {
   };
 
   const entry = (e: UpgradeEntry, i: number) => (
-    <li key={i} className="flex flex-wrap items-baseline gap-x-2 rounded bg-neutral-950 px-2 py-1 font-mono text-[11px]">
+    <li key={i} className="flex flex-wrap items-baseline gap-x-2 rounded-sm bg-neutral-950 px-2 py-1 font-mono text-[11px]">
       <span className="break-all text-neutral-400">{short(e.from)}</span>
       {e.to?.length ? (
         <>
@@ -65,7 +65,7 @@ export function UpgradePanel({ onClose }: { onClose: () => void }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="flex max-h-[85vh] w-full max-w-3xl flex-col rounded bg-neutral-900 text-sm shadow-2xl ring-1 ring-neutral-700">
+      <div className="flex max-h-[85vh] w-full max-w-3xl flex-col rounded-sm bg-neutral-900 text-sm shadow-2xl ring-1 ring-neutral-700">
         <div className="border-b border-neutral-800 p-4">
           <h2 className="text-base font-semibold">{t('upgrade.title')}</h2>
           <p className="mt-1 text-xs text-neutral-400">
@@ -73,7 +73,7 @@ export function UpgradePanel({ onClose }: { onClose: () => void }) {
           </p>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto p-4">
-          {error && <p className="mb-3 rounded bg-red-950 p-2 text-xs text-red-200">{error}</p>}
+          {error && <p className="mb-3 rounded-sm bg-red-950 p-2 text-xs text-red-200">{error}</p>}
           {done !== undefined ? (
             <p className="text-emerald-300">{t('upgrade.done', { count: done })}</p>
           ) : !plan ? (
@@ -84,7 +84,7 @@ export function UpgradePanel({ onClose }: { onClose: () => void }) {
                 const list = plan.groups[g];
                 const on = enabled.has(g);
                 return (
-                  <div key={g} className="rounded border border-neutral-800 p-2">
+                  <div key={g} className="rounded-sm border border-neutral-800 p-2">
                     <div className="flex items-start gap-2">
                       <input type="checkbox" className="mt-0.5" checked={on} onChange={() => toggle(g)} />
                       <button className="min-w-0 flex-1 text-left" onClick={() => setOpen(open === g ? undefined : g)} disabled={!list.length}>
@@ -107,7 +107,7 @@ export function UpgradePanel({ onClose }: { onClose: () => void }) {
                 );
               })}
               {plan.redraw.length > 0 && (
-                <div className="rounded border border-amber-900/60 p-2">
+                <div className="rounded-sm border border-amber-900/60 p-2">
                   <button className="w-full text-left" onClick={() => setOpen(open === 'redraw' ? undefined : 'redraw')}>
                     <div className="text-amber-300">
                       ⚠ {t('upgrade.redraw.title', { count: plan.redraw.length })} {open === 'redraw' ? '▾' : '▸'}
@@ -117,7 +117,7 @@ export function UpgradePanel({ onClose }: { onClose: () => void }) {
                   {open === 'redraw' && (
                     <ul className="mt-2 flex flex-col gap-1">
                       {plan.redraw.map((r) => (
-                        <li key={r.path} className="flex items-baseline gap-2 rounded bg-neutral-950 px-2 py-1 font-mono text-[11px]">
+                        <li key={r.path} className="flex items-baseline gap-2 rounded-sm bg-neutral-950 px-2 py-1 font-mono text-[11px]">
                           <button className="break-all text-left text-neutral-300 hover:text-emerald-300" onClick={() => show(r.path)} title={t('check.show')}>
                             {short(r.path)}
                           </button>

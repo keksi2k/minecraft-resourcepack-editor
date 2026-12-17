@@ -86,7 +86,7 @@ export function MobsView() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t('mobs.search')}
-            className="w-64 rounded bg-neutral-800 px-2 py-1 text-sm outline-none focus:ring-1 focus:ring-emerald-500"
+            className="w-64 rounded-sm bg-neutral-800 px-2 py-1 text-sm outline-hidden focus:ring-1 focus:ring-emerald-500"
           />
           <label className="flex items-center gap-1 text-xs">
             <input type="checkbox" checked={babies} onChange={(e) => setBabies(e.target.checked)} />
@@ -184,7 +184,7 @@ function MobDetail({ store, mob, onClose }: { store: AssetStore; mob: MobDef; on
             <button
               key={m}
               onClick={() => setMotion(m)}
-              className={`rounded px-2 py-0.5 text-[11px] ${motion === m ? 'bg-emerald-700' : 'bg-neutral-800 hover:bg-neutral-700'}`}
+              className={`rounded-sm px-2 py-0.5 text-[11px] ${motion === m ? 'bg-emerald-700' : 'bg-neutral-800 hover:bg-neutral-700'}`}
             >
               {t(`mobs.motion.${m}`)}
             </button>
@@ -213,7 +213,7 @@ function MobDetail({ store, mob, onClose }: { store: AssetStore; mob: MobDef; on
             return (
               <div key={i} className="flex flex-col gap-2">
                 <div className="flex items-center gap-2">
-                  <TextureThumb store={store} path={path} className="checker h-10 w-10 shrink-0 rounded" />
+                  <TextureThumb store={store} path={path} className="checker h-10 w-10 shrink-0 rounded-sm" />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
                       <span className="truncate font-mono text-xs">{layer.texture.replace('minecraft:entity/', '')}</span>
