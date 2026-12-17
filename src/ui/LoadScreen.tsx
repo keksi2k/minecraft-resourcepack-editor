@@ -145,7 +145,7 @@ export function LoadScreen() {
             <span>{t('folder.openHint')}</span>
           </>
         ) : (
-          <span>{t('folder.unsupported')}</span>
+          <span className="rounded border border-amber-800 bg-amber-950 px-2 py-1 text-amber-200">ⓘ {t('folder.unsupported')}</span>
         )}
       </div>
       {packError && <div className="rounded bg-red-950 p-3 text-sm text-red-200">{packError}</div>}

@@ -174,7 +174,9 @@ node serve.mjs --host 0.0.0.0 --port 8080
 
 Andere Geräte erreichen den Editor dann über `http://<IP-deines-Rechners>:8080`. Die IP findest du unter Windows mit `ipconfig` und unter macOS/Linux mit `ip addr` bzw. `ifconfig`. Eventuell musst du den Port in der Firewall freigeben.
 
-> **Sicherheit:** Der Editor hat keine Anmeldung. Das ist unkritisch, denn jede Person arbeitet nur mit den Dateien in ihrem eigenen Browser, und auf dem Server wird nichts gespeichert. Der eingebaute Proxy leitet nur Anfragen der Form `/mcres/<xx>/<40-stelliger-hash>` an Mojang weiter und ist **kein** offener Proxy.
+> **Sicherheit:** Der Editor hat keine Anmeldung. Das ist unkritisch, denn jede Person arbeitet nur mit den Dateien in ihrem eigenen Browser, und auf dem Server wird nichts gespeichert. Der eingebaute Proxy leitet nur Anfragen der Form `/mcres/<xx>/<40-stelliger-hash>` an Mojang weiter und ist **kein** offener Proxy; außerdem begrenzt er, wie viele Anfragen gleichzeitig laufen. `serve.mjs` schickt bei jeder Antwort Sicherheits-Header mit (Content-Security-Policy, `nosniff`, kein Einbetten in fremde Seiten).
+>
+> **Öffentlich im Internet:** `serve.mjs` spricht nur einfaches HTTP. Schalte deshalb einen Reverse Proxy mit HTTPS davor (siehe nginx unten) und begrenze dort die Anfragen an `/mcres/`. Für eine öffentliche Seite brauchst du je nach Land ein Impressum und eine Datenschutzerklärung: Die Browser der Besucher sprechen direkt mit Mojang (`piston-meta.mojang.com`, `piston-data.mojang.com`), GitHub (`api.github.com`, Update-Prüfung) und beim Palettenimport mit Lospec (`lospec.com`).
 
 ### Dauerhaft mit systemd (Linux)
 
@@ -204,10 +206,21 @@ Andere Geräte erreichen den Editor dann über `http://<IP-deines-Rechners>:8080
 Den Node-Server auf `127.0.0.1:8080` laufen lassen und nginx davorschalten:
 
 ```nginx
+# höchstens 30 Sound-Anfragen pro Sekunde und Besucher (kurze Spitzen bis 200 sind ok)
+limit_req_zone $binary_remote_addr zone=mcres:10m rate=30r/s;
+
 server {
     listen 443 ssl;
     server_name editor.example.org;
     # ssl_certificate … (z. B. mit certbot)
+
+    # Browser nutzen ab jetzt nur noch HTTPS
+    add_header Strict-Transport-Security "max-age=31536000" always;
+
+    location /mcres/ {
+        limit_req zone=mcres burst=200 nodelay;
+        proxy_pass http://127.0.0.1:8080;
+    }
 
     location / {
         proxy_pass http://127.0.0.1:8080;
@@ -229,7 +242,7 @@ CMD ["node", "serve.mjs", "--host", "0.0.0.0", "--port", "8080"]
 
 ```sh
 docker build -t resourcepack-editor .
-docker run -d -p 8080:8080 --name resourcepack-editor resourcepack-editor
+docker run -d --restart unless-stopped -p 8080:8080 --name resourcepack-editor resourcepack-editor
 ```
 
 ### Rein statisches Hosting (GitHub Pages, Netlify, Webspace …)
@@ -261,6 +274,8 @@ export default {
 ```
 
 Die Worker-URL (z. B. `https://mcres.dein-name.workers.dev`) dann als `VITE_RESOURCES_BASE` verwenden.
+
+Bei statischem Hosting setzt der Hoster die Antwort-Header, nicht `serve.mjs`. Für denselben Schutz die Werte für `Content-Security-Policy`, `X-Content-Type-Options` und `X-Frame-Options` aus `SECURITY_HEADERS` in `serve.mjs` in die Header-Einstellungen des Hosters übernehmen (z. B. eine `_headers`-Datei bei Netlify oder Cloudflare Pages).
 
 ### Warum braucht es einen Proxy für Sounds?
 
