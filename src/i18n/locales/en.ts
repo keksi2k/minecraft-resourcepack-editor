@@ -641,7 +641,7 @@ const en = {
       apply: 'Apply',
       presetUnavailable: 'The files this preset changes look different in this version.',
       preset: {
-        noFog: { title: 'No fog', text: 'Distant land stays clear instead of fading into the sky colour (include/fog.glsl).' },
+        noFog: { title: 'No fog', text: 'Distant land stays clear instead of fading into the sky colour (include/fog.glsl, since 26.4 also core/terrain.fsh).' },
         fullbright: { title: 'Fullbright', text: 'Everything is fully lit, caves and nights included (core/lightmap.fsh).' },
         grayCreeper: { title: 'Grey creeper view', text: 'Spectating a creeper shows the world in grey, without the coarse pixels.' },
         plainViews: { title: 'Plain spectator views', text: 'Spectating a creeper, spider or enderman shows the world as it is.' },

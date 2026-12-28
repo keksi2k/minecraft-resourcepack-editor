@@ -60,6 +60,7 @@ const FORMAT_TO_RELEASE: [number, string][] = [
   [84, '26.1.2'],
   [88, '26.2'],
   [97, '26.3'],
+  [104, '26.4.1'],
 ];
 
 /** Suggests a game version for a pack format; unknown/newer formats map to the latest release. */

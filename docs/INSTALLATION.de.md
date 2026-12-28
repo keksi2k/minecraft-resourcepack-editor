@@ -323,11 +323,11 @@ Item- und Block-Modelle liest der Editor immer direkt aus der gewählten Version
 **Voraussetzung:** ein **JDK** (nicht nur JRE) in der Version, die das Spiel verlangt. Für 26.x ist das Java 25. Download z. B. bei https://adoptium.net, oder per `winget install EclipseAdoptium.Temurin.25.JDK` bzw. `brew install --cask temurin`. Prüfen mit `java -version`.
 
 ```sh
-npm run mc:fetch -- 26.3              # client.jar + Bibliotheken nach .mc/26.3/ laden (offizielle Mojang-Server)
-npm run mc:models -- 26.3             # alle vorhandenen Mob-Modelle neu erzeugen
-npm run mc:models -- 26.3 --list      # alle Modell-Layer des Spiels auflisten
-npm run mc:models -- 26.3 minecraft:goat#main   # weitere Layer hinzufügen
-npm run mc:sounds -- 26.3             # neu erzeugen, welcher Block welche Sounds spielt (src/sounds/blockSounds.json)
+npm run mc:fetch -- 26.4.1              # client.jar + Bibliotheken nach .mc/26.4.1/ laden (offizielle Mojang-Server)
+npm run mc:models -- 26.4.1             # alle vorhandenen Mob-Modelle neu erzeugen
+npm run mc:models -- 26.4.1 --list      # alle Modell-Layer des Spiels auflisten
+npm run mc:models -- 26.4.1 minecraft:goat#main   # weitere Layer hinzufügen
+npm run mc:sounds -- 26.4.1             # neu erzeugen, welcher Block welche Sounds spielt (src/sounds/blockSounds.json)
 ```
 
 Ein neu hinzugefügter Layer erscheint erst in der App, wenn er in `src/entities/catalog.ts` einem Mob mit Textur zugeordnet ist. Der Ordner `.mc/` ist von Git ausgeschlossen.

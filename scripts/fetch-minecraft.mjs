@@ -2,8 +2,8 @@
 // as needed by scripts/DumpEntityModels.java. Everything comes from Mojang's official servers.
 //
 //   node scripts/fetch-minecraft.mjs            -> latest release
-//   node scripts/fetch-minecraft.mjs 26.3
-//   node scripts/fetch-minecraft.mjs 26.3 --jar-only   -> client.jar only (enough for the vanilla test)
+//   node scripts/fetch-minecraft.mjs 26.4.1
+//   node scripts/fetch-minecraft.mjs 26.4.1 --jar-only   -> client.jar only (enough for the vanilla test)
 
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';

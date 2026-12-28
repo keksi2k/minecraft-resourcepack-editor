@@ -115,6 +115,15 @@ const ADULTS: MobDef[] = [
     ],
     pose: ZOMBIE_ARMS,
   },
+  {
+    id: 'frostbite',
+    entity: 'frostbite',
+    layers: [
+      { model: 'minecraft:frostbite#main', texture: tex('zombie/frostbite') },
+      { model: 'minecraft:frostbite#outer', texture: tex('zombie/frostbite_outer_layer') },
+    ],
+    pose: ZOMBIE_ARMS,
+  },
   { id: 'skeleton', entity: 'skeleton', layers: one('skeleton', 'skeleton/skeleton') },
   {
     id: 'stray',
@@ -365,6 +374,8 @@ const BABIES: MobDef[] = [
     ],
     pose: ZOMBIE_ARMS,
   },
+  // the game draws the frostbite's outer layer on adults only
+  { id: 'frostbite_baby', babyOf: 'frostbite', entity: 'frostbite', layers: one('frostbite_baby', 'zombie/frostbite_baby'), pose: ZOMBIE_ARMS },
   { id: 'pig_baby', babyOf: 'pig', entity: 'pig', variant: 'temperate', layers: one('pig_baby', 'pig/pig_temperate_baby') },
   { id: 'pig_cold_baby', babyOf: 'pig_cold', entity: 'pig', variant: 'cold', layers: one('pig_baby', 'pig/pig_cold_baby') },
   { id: 'pig_warm_baby', babyOf: 'pig_warm', entity: 'pig', variant: 'warm', layers: one('pig_baby', 'pig/pig_warm_baby') },

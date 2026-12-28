@@ -640,7 +640,7 @@ const de: Translation = {
       apply: 'Anwenden',
       presetUnavailable: 'Die Dateien, die diese Vorlage ändert, sehen in dieser Version anders aus.',
       preset: {
-        noFog: { title: 'Kein Nebel', text: 'Ferne Landschaft bleibt klar, statt in die Himmelsfarbe zu verblassen (include/fog.glsl).' },
+        noFog: { title: 'Kein Nebel', text: 'Ferne Landschaft bleibt klar, statt in die Himmelsfarbe zu verblassen (include/fog.glsl, seit 26.4 auch core/terrain.fsh).' },
         fullbright: { title: 'Fullbright', text: 'Alles ist voll beleuchtet, auch Höhlen und Nächte (core/lightmap.fsh).' },
         grayCreeper: { title: 'Graue Creeper-Sicht', text: 'Als Zuschauer in einem Creeper ist die Welt grau, ohne die groben Pixel.' },
         plainViews: { title: 'Normale Zuschauer-Sicht', text: 'Als Zuschauer in Creeper, Spinne oder Enderman sieht die Welt aus wie sonst.' },

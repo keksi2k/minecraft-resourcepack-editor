@@ -1,5 +1,6 @@
-// Dumps which sound events each vanilla block plays (break, step, place, hit, fall). Block sound types
-// are assigned in Java code, not in resource packs, so this reads them from the game's block registry.
+// Dumps which sound events each vanilla block plays (break, step, place, hit, fall). Which sounds a block
+// uses is assigned in Java code, not in resource packs, so this reads it from the game's block registry.
+// Since 26.4 a block only names a sound set there, whose sounds are in the jar's built-in data pack.
 //
 //   java -cp "client.jar;libs/*" scripts/DumpBlockSounds.java out.json
 //
@@ -9,9 +10,13 @@
 // the open/close/click sounds doors, trapdoors, buttons, pressure plates and fence gates take from
 // their material (BlockSetType / WoodType).
 
+import java.io.InputStream;
 import java.io.PrintWriter;
 import java.lang.reflect.Method;
+import java.nio.charset.StandardCharsets;
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class DumpBlockSounds {
     /** Block class → the sounds it plays from its material (field `type`). */
@@ -22,6 +27,50 @@ public class DumpBlockSounds {
         {"net.minecraft.world.level.block.BasePressurePlateBlock", "pressurePlateClickOn", "pressurePlateClickOff"},
         {"net.minecraft.world.level.block.FenceGateBlock", "fenceGateOpen", "fenceGateClose"},
     };
+
+    static final String[] GETTERS = {"getBreakSound", "getStepSound", "getPlaceSound", "getHitSound", "getFallSound"};
+    static final String[] SET_KEYS = {"break_sound", "step_sound", "place_sound", "hit_sound", "fall_sound"};
+    static final String SILENT = "minecraft:intentionally_empty";
+
+    /** The five sound events of a block state, as a JSON array. */
+    static String stateSounds(Object state) throws Exception {
+        List<String> out = new ArrayList<>();
+        Method getSoundType = null;
+        try {
+            getSoundType = state.getClass().getMethod("getSoundType");
+        } catch (NoSuchMethodException e) {
+            // 26.4 or newer: sound sets
+        }
+        if (getSoundType != null) {
+            Object type = getSoundType.invoke(state);
+            for (String getter : GETTERS) {
+                Object event = type.getClass().getMethod(getter).invoke(type);
+                out.add(event.getClass().getMethod("location").invoke(event).toString());
+            }
+        } else {
+            Optional<?> set = (Optional<?>) state.getClass().getMethod("getSounds").invoke(state);
+            String json = set.isPresent() ? soundSet(set.get().getClass().getMethod("identifier").invoke(set.get()).toString()) : "{}";
+            for (String key : SET_KEYS) {
+                // an event id, or an object with the id and a range
+                Matcher m = Pattern.compile("\"" + key + "\"\\s*:\\s*(?:\\{[^}]*?\"sound_id\"\\s*:\\s*)?\"([^\"]+)\"").matcher(json);
+                if (m.find()) out.add(m.group(1));
+                else if (json.contains("\"" + key + "\"")) throw new IllegalStateException("Can't read " + key + " in " + json);
+                else out.add(SILENT);
+            }
+        }
+        StringJoiner j = new StringJoiner(",", "[", "]");
+        out.forEach(s -> j.add('"' + s + '"'));
+        return j.toString();
+    }
+
+    static String soundSet(String id) throws Exception {
+        String[] parts = id.split(":", 2);
+        String path = "data/" + parts[0] + "/block_sound_set/" + parts[1] + ".json";
+        try (InputStream in = DumpBlockSounds.class.getClassLoader().getResourceAsStream(path)) {
+            if (in == null) throw new IllegalStateException(path + " not found");
+            return new String(in.readAllBytes(), StandardCharsets.UTF_8);
+        }
+    }
 
     static Object field(Object o, String name) throws Exception {
         for (Class<?> c = o.getClass(); c != null; c = c.getSuperclass()) {
@@ -55,7 +104,6 @@ public class DumpBlockSounds {
         Class.forName("net.minecraft.server.Bootstrap").getMethod("bootStrap").invoke(null);
         Iterable<?> blocks = (Iterable<?>) Class.forName("net.minecraft.core.registries.BuiltInRegistries").getField("BLOCK").get(null);
         Method getKey = blocks.getClass().getMethod("getKey", Object.class);
-        String[] getters = {"getBreakSound", "getStepSound", "getPlaceSound", "getHitSound", "getFallSound"};
 
         List<String> types = new ArrayList<>();
         Map<String, Integer> typeIndex = new HashMap<>();
@@ -66,14 +114,7 @@ public class DumpBlockSounds {
             Object definition = block.getClass().getMethod("getStateDefinition").invoke(block);
             Set<Integer> used = new TreeSet<>();
             for (Object state : (List<?>) definition.getClass().getMethod("getPossibleStates").invoke(definition)) {
-                Object type = state.getClass().getMethod("getSoundType").invoke(state);
-                StringBuilder sb = new StringBuilder("[");
-                for (int i = 0; i < getters.length; i++) {
-                    Object event = type.getClass().getMethod(getters[i]).invoke(type);
-                    Object location = event.getClass().getMethod("location").invoke(event);
-                    sb.append(i > 0 ? "," : "").append('"').append(location).append('"');
-                }
-                String key = sb.append(']').toString();
+                String key = stateSounds(state);
                 Integer index = typeIndex.get(key);
                 if (index == null) {
                     index = types.size();

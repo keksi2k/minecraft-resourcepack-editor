@@ -11,22 +11,25 @@ type Read = (path: string) => string | undefined;
 type Changes = Map<string, string>;
 
 const FOG = 'assets/minecraft/shaders/include/fog.glsl';
+const TERRAIN = 'assets/minecraft/shaders/core/terrain.fsh';
 const LIGHTMAP = 'assets/minecraft/shaders/core/lightmap.fsh';
+/** Full-screen vertex shader of post effects: a new one since 26.4, which no longer has the old one. */
+const TRIANGLE = 'assets/minecraft/shaders/core/screentriangle.vsh';
 const effect = (name: string) => `assets/minecraft/post_effect/${name}.json`;
 
 /** A post effect that shows the screen as it is: one copy pass. */
-const plainEffect = () => ({
+const plainEffect = (vertexShader: string) => ({
   targets: { swap: {} },
   passes: [
     {
-      vertex_shader: 'minecraft:core/screenquad',
+      vertex_shader: vertexShader,
       fragment_shader: 'minecraft:post/blit',
       inputs: [{ sampler_name: 'In', target: 'minecraft:main' }],
       output: 'swap',
       uniforms: { BlitConfig: [{ name: 'ColorModulate', type: 'vec4', value: [1, 1, 1, 1] }] },
     },
     {
-      vertex_shader: 'minecraft:core/screenquad',
+      vertex_shader: vertexShader,
       fragment_shader: 'minecraft:post/blit',
       inputs: [{ sampler_name: 'In', target: 'swap' }],
       output: 'minecraft:main',
@@ -47,6 +50,13 @@ export function presetChanges(id: PresetId, read: Read): Changes | undefined {
       const mix = /return vec4\(mix\(inColor\.rgb, fogColor\.rgb, [^;]*\), inColor\.a\);/;
       if (!fog || !mix.test(fog)) return undefined;
       out.set(FOG, fog.replace(mix, 'return inColor;'));
+      // since 26.4 the terrain mixes its fog in itself, from these two values
+      const terrain = read(TERRAIN);
+      if (terrain?.includes('linear_fog_value(')) {
+        const value = /(float (?:environmentalValue|renderDistanceValue) = )linear_fog_value\([^;]*\);/g;
+        if (terrain.match(value)?.length !== 2) return undefined;
+        out.set(TERRAIN, terrain.replace(value, '$10.0;'));
+      }
       return out;
     }
     case 'fullbright': {
@@ -80,7 +90,8 @@ export function presetChanges(id: PresetId, read: Read): Changes | undefined {
       return out;
     }
     case 'plainViews': {
-      for (const name of ['creeper', 'spider', 'invert']) if (read(effect(name)) !== undefined) out.set(effect(name), json(plainEffect()));
+      const vertexShader = read(TRIANGLE) !== undefined ? 'minecraft:core/screentriangle' : 'minecraft:core/screenquad';
+      for (const name of ['creeper', 'spider', 'invert']) if (read(effect(name)) !== undefined) out.set(effect(name), json(plainEffect(vertexShader)));
       return out.size ? out : undefined;
     }
   }

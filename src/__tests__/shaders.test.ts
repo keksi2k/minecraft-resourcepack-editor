@@ -92,6 +92,20 @@ describe('shader presets', () => {
     expect([...presetChanges('plainViews', read)!.keys()]).toEqual(['assets/minecraft/post_effect/creeper.json', 'assets/minecraft/post_effect/invert.json']);
   });
 
+  it('follows the shader changes of 26.4', () => {
+    const T = 'assets/minecraft/shaders/core/terrain.fsh';
+    const terrain = 'float environmentalValue = linear_fog_value(a, B, C);\nfloat renderDistanceValue = linear_fog_value(d, E, F);\nfloat fogValue = max(environmentalValue, renderDistanceValue);';
+    const newer = (p: string) => ({ ...files, [T]: terrain, 'assets/minecraft/shaders/core/screentriangle.vsh': '' })[p];
+    // the terrain mixes its own fog there
+    expect(presetChanges('noFog', newer)?.get(T)).toBe('float environmentalValue = 0.0;\nfloat renderDistanceValue = 0.0;\nfloat fogValue = max(environmentalValue, renderDistanceValue);');
+    expect(presetChanges('noFog', read)?.has(T)).toBe(false);
+    expect(presetChanges('noFog', (p) => (p === T ? 'linear_fog_value(other)' : files[p]))).toBeUndefined();
+    // core/screenquad is gone, core/screentriangle takes its place
+    const vertexShaders = (r: (p: string) => string | undefined) => JSON.parse(presetChanges('plainViews', r)!.get('assets/minecraft/post_effect/creeper.json')!).passes.map((p: { vertex_shader: string }) => p.vertex_shader);
+    expect(vertexShaders(newer)).toEqual(['minecraft:core/screentriangle', 'minecraft:core/screentriangle']);
+    expect(vertexShaders(read)).toEqual(['minecraft:core/screenquad', 'minecraft:core/screenquad']);
+  });
+
   it('stays out of files from another version', () => {
     expect(presetChanges('noFog', () => 'something else')).toBeUndefined();
     expect(presetChanges('fullbright', () => undefined)).toBeUndefined();

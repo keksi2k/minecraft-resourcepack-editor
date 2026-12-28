@@ -323,11 +323,11 @@ The editor always reads item and block models directly from the selected version
 **Requirement:** a **JDK** (not just a JRE) in the version the game needs. For 26.x that's Java 25. Download it e.g. from https://adoptium.net, or use `winget install EclipseAdoptium.Temurin.25.JDK` or `brew install --cask temurin`. Check with `java -version`.
 
 ```sh
-npm run mc:fetch -- 26.3              # download client.jar + libraries to .mc/26.3/ (official Mojang servers)
-npm run mc:models -- 26.3             # regenerate all existing mob models
-npm run mc:models -- 26.3 --list      # list every model layer the game defines
-npm run mc:models -- 26.3 minecraft:goat#main   # add more layers
-npm run mc:sounds -- 26.3             # regenerate which sounds each block plays (src/sounds/blockSounds.json)
+npm run mc:fetch -- 26.4.1              # download client.jar + libraries to .mc/26.4.1/ (official Mojang servers)
+npm run mc:models -- 26.4.1             # regenerate all existing mob models
+npm run mc:models -- 26.4.1 --list      # list every model layer the game defines
+npm run mc:models -- 26.4.1 minecraft:goat#main   # add more layers
+npm run mc:sounds -- 26.4.1             # regenerate which sounds each block plays (src/sounds/blockSounds.json)
 ```
 
 A newly added layer only shows up in the app once `src/entities/catalog.ts` assigns it to a mob with a texture. The `.mc/` folder is excluded from Git.

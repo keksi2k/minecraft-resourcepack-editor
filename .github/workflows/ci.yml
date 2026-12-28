@@ -61,7 +61,7 @@ jobs:
           path: playwright-report/
 
   vanilla:
-    name: Resolve every vanilla item (${{ github.event_name == 'schedule' && 'latest release' || '26.3' }})
+    name: Resolve every vanilla item (${{ github.event_name == 'schedule' && 'latest release' || '26.4.1' }})
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -71,6 +71,6 @@ jobs:
           cache: npm
       - run: npm ci
       # Pushes test the version the mob models were generated from; the weekly run tries the newest release.
-      - run: node scripts/fetch-minecraft.mjs ${{ github.event_name == 'schedule' && '' || '26.3' }} --jar-only
+      - run: node scripts/fetch-minecraft.mjs ${{ github.event_name == 'schedule' && '' || '26.4.1' }} --jar-only
       - run: echo "MC_JAR=$(ls .mc/*/client.jar | head -1)" >> "$GITHUB_ENV"
       - run: npx vitest run vanilla
